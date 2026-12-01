@@ -58,7 +58,7 @@ async def demo_basic_query():
             print(f"      {cite.url}")
 
     if result.disclaimer:
-        print(f"\n⚠️  Disclaimer: {result.disclaimer}")
+        print(f"\nDisclaimer: {result.disclaimer}")
 
 
 async def demo_dmv_query():
@@ -98,7 +98,7 @@ async def demo_low_confidence():
     print(f"Confidence: {result.confidence:.1%}")
 
     if result.should_escalate:
-        print("\n🔔 Agent suggests escalation to human agent")
+        print("\nAgent suggests escalation to human agent")
 
     if result.suggested_actions:
         print("\nSuggested Actions:")
@@ -122,7 +122,7 @@ async def demo_eligibility_query():
     print(f"Confidence: {result.confidence:.1%}")
 
     if result.disclaimer:
-        print(f"\n⚠️  Disclaimer: {result.disclaimer}")
+        print(f"\nDisclaimer: {result.disclaimer}")
 
 
 async def demo_interactive():
@@ -151,7 +151,7 @@ async def demo_interactive():
                 print(f"[Sources: {', '.join(c.agency for c in result.citations)}]")
 
             if result.should_escalate:
-                print("[💡 Consider talking to a human agent for more help]")
+                print("[Consider talking to a human agent for more help]")
 
             print()
 
