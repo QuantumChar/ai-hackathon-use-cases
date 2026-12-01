@@ -18,7 +18,7 @@ public class DocumentSearchPlugin
     }
 
     [KernelFunction("search_documents")]
-    [Description("Search for NYC government service documents using semantic search")]
+    [Description("Search Washington public-service training documents")]
     public async Task<string> SearchDocumentsAsync(
         [Description("The search query describing what information the user is looking for")] string query,
         [Description("Optional category filter (e.g., Transportation, Housing, Business)")] string? category = null,

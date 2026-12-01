@@ -39,9 +39,9 @@ public class Document
     [JsonPropertyName("url")]
     public string? Url { get; set; }
 
-    /// <summary>Last modification time.</summary>
+    /// <summary>Source modification time, when known.</summary>
     [JsonPropertyName("lastUpdated")]
-    public DateTimeOffset LastUpdated { get; set; } = DateTimeOffset.UtcNow;
+    public DateTimeOffset? LastUpdated { get; set; }
 
     /// <summary>Publication status.</summary>
     [JsonPropertyName("status")]

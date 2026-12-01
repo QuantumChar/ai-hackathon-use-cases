@@ -20,7 +20,7 @@ class TestWeatherService:
 
     def test_get_current_conditions(self, weather_service):
         """Test getting current weather conditions."""
-        weather = weather_service.get_current_conditions(40.7128, -74.0060)
+        weather = weather_service.get_current_conditions(47.0, -120.0)
 
         assert isinstance(weather, WeatherCondition)
         assert -50 <= weather.temperature_f <= 120
@@ -29,11 +29,29 @@ class TestWeatherService:
 
     def test_get_forecast(self, weather_service):
         """Test getting weather forecast."""
-        forecasts = weather_service.get_forecast(40.7128, -74.0060, hours=24)
+        forecasts = weather_service.get_forecast(47.0, -120.0, hours=24)
 
         assert len(forecasts) == 24
         for forecast in forecasts:
             assert isinstance(forecast, WeatherCondition)
+
+    def test_live_weather_does_not_fall_back_to_simulation(self, monkeypatch):
+        settings = Settings(use_mock_services=False, openweather_api_key="training-key")
+        service = WeatherService(settings)
+
+        def fail_fetch(lat, lon):
+            raise RuntimeError("weather service unavailable")
+
+        monkeypatch.setattr(service, "_fetch_real_weather", fail_fetch)
+        with pytest.raises(RuntimeError, match="weather service unavailable"):
+            service.get_current_conditions(47.0, -120.0)
+        with pytest.raises(NotImplementedError, match="Live forecasts"):
+            service.get_forecast(47.0, -120.0)
+
+    def test_live_weather_requires_configuration(self):
+        service = WeatherService(Settings(use_mock_services=False, openweather_api_key=""))
+        with pytest.raises(RuntimeError, match="not configured"):
+            service.get_current_conditions(47.0, -120.0)
 
     def test_assess_weather_risk_low(self, weather_service):
         """Test risk assessment for calm weather."""

@@ -1,3 +1,6 @@
+> **Historical upstream copy:** New York content and claims below are not
+> current Washington lab guidance. See the [Washington exercises](../../README.md).
+
 # NYC Virtual Citizen Agent
 
 A sophisticated AI-powered citizen service agent that provides intelligent, contextual responses about NYC government services using Retrieval-Augmented Generation (RAG). Built with .NET 9, Semantic Kernel, and Azure AI Services.
@@ -390,7 +393,8 @@ dotnet test VirtualCitizenAgent.Tests --filter "Category=Integration" --verbosit
 
 ## 📝 License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+The upstream README referred to an MIT license, but its linked license file
+is absent from this copy. Confirm reuse rights with the rights holder.
 
 ## 🆘 Support
 

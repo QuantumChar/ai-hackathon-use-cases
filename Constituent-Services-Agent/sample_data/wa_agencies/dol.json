@@ -1,0 +1,14 @@
+{
+  "agency": "DOL",
+  "name": "Washington Department of Licensing",
+  "website": "https://dol.wa.gov",
+  "documents": [
+    {
+      "title": "Renew driver license",
+      "url": "https://dol.wa.gov/driver-licenses-and-permits/renew-or-replace-driver-license/renew-driver-license",
+      "summary": "Official Washington driver license renewal guidance.",
+      "content": "Consult the Washington Department of Licensing for current driver license renewal options and requirements.",
+      "type": "webpage"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "agency": "HCA",
+  "name": "Washington Health Care Authority",
+  "website": "https://www.hca.wa.gov",
+  "documents": [
+    {
+      "title": "Apply for or renew Apple Health coverage",
+      "url": "https://www.hca.wa.gov/free-or-low-cost-health-care/apply-or-renew-coverage",
+      "summary": "Official Washington Apple Health application and renewal guidance.",
+      "content": "Apple Health is Washington Medicaid coverage. Consult the Health Care Authority for current application and renewal options.",
+      "type": "webpage"
+    }
+  ]
+}

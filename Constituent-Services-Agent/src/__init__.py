@@ -1,7 +1,7 @@
 """
 Constituent Services Agent
 
-AI-powered conversational agent for NY State constituent services.
+Training conversational agent for Washington constituent services.
 Provides accurate, citation-backed answers about government services
 with multi-language support.
 """

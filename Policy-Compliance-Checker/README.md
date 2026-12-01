@@ -1,128 +1,45 @@
-# Policy Compliance Checker
+# Policy review: fictional pattern matching
 
-AI-powered automated review of policy documents against compliance rules for NY State agencies. Analyzes documents for regulation compliance and generates detailed reports with recommendations.
+**Goal:** Use Copilot to add and test a simple text-matching example. The
+checker applies illustrative rules to fictional text. A score or a match is
+**not a legal, accessibility, security, or Washington compliance
+determination**; a qualified person must review actual policy.
 
-## Quick Start
+Complete [shared setup](../WA-STATE-LAB.md), then run from the repository root
+in Windows PowerShell:
 
-### 1. Setup Environment
-
-```bash
-# Create virtual environment
-python -m venv venv
-
-# Activate (Windows)
-venv\Scripts\activate
-
-# Activate (Mac/Linux)
-source venv/bin/activate
-
-# Install dependencies
-pip install -r requirements.txt
+```powershell
+cd .\Policy-Compliance-Checker
+..\.venv\Scripts\python.exe demo.py
 ```
 
-### 2. Run Demo (Mock Mode)
+Expected: a training disclaimer, a fictional sample policy, pattern matches,
+and a simulated score. A match can appear even when the surrounding text
+describes a protective practice; inspect context rather than treating it as
+a confirmed violation.
 
-No Azure services required:
+## Plan and improve
 
-```bash
-python demo.py
+Ask Copilot:
+
+```text
+Trace how demo.py creates a custom ComplianceRule and uses
+ComplianceEngine.analyze. Plan one additional fictional custom rule matching
+the literal phrase "training-records-review" and add that phrase to the
+demo's fictional text. Print the new rule's matches after re-analysis.
+Add a focused unit test
+showing the rule matches that phrase but not unrelated text. Label the rule
+as a training example, not a legal requirement; do not invent a retention
+period or Washington policy. Do not edit yet.
 ```
 
-### 3. Run Tests
+Review the plan, then authorize the edit and test. Run the demo again and
+confirm the new example appears as a pattern match, not a legal conclusion.
 
-```bash
-python -m pytest tests/ -v
+## Test and review
+
+```powershell
+..\.venv\Scripts\python.exe -m pytest -q tests\unit\test_compliance_engine.py
 ```
 
-## Features
-
-- **Document Parsing**: Support for PDF, DOCX, Markdown, and plain text
-- **Rule-Based Checking**: Pattern matching with configurable compliance rules
-- **AI-Powered Analysis**: Deep content analysis using Azure OpenAI
-- **Severity Classification**: Critical, High, Medium, Low categorization
-- **Compliance Scoring**: 0-100 score with detailed breakdown
-- **Recommendations**: Actionable guidance for each violation
-- **Version Comparison**: Track policy changes over time
-
-## Supported Document Types
-
-| Format | Extension | Parser |
-|--------|-----------|--------|
-| PDF | .pdf | pypdf |
-| Word | .docx | python-docx |
-| Markdown | .md | Built-in |
-| Plain Text | .txt | Built-in |
-
-## Project Structure
-
-```
-Policy-Compliance-Checker/
-├── src/
-│   ├── api/             # Flask routes
-│   ├── config/          # Settings
-│   ├── models/          # Compliance models
-│   ├── services/        # Rule engine, parsing
-│   └── plugins/         # Semantic Kernel plugins
-├── assets/              # Sample documents
-├── tests/               # Test suite (14 tests)
-├── demo.py              # Interactive demo
-└── requirements.txt
-```
-
-## Compliance Categories
-
-| Category | Description | Examples |
-|----------|-------------|----------|
-| Data Privacy | PII handling rules | Encryption, retention |
-| Accessibility | WCAG compliance | Alt text, contrast |
-| Security | Security standards | Authentication, logging |
-| Documentation | Policy requirements | Version control, approval |
-
-## Configuration
-
-For Azure services, create a `.env` file based on `.env.example`:
-
-```env
-USE_MOCK_SERVICES=false
-
-# Azure OpenAI (Required)
-AZURE_OPENAI_ENDPOINT=https://your-resource-name.openai.azure.com
-AZURE_OPENAI_KEY=your-api-key
-AZURE_OPENAI_DEPLOYMENT_NAME=gpt-4o
-AZURE_OPENAI_API_VERSION=2024-02-15-preview
-```
-
-**Where to find these values:**
-1. Go to [Azure Portal](https://portal.azure.com) → Your Azure OpenAI resource
-2. **Keys and Endpoint** → Copy Endpoint and Key
-3. **Model deployments** → Note your deployment name (e.g., `gpt-4o`)
-
-## Sample Output
-
-```json
-{
-  "document": "policy-draft.md",
-  "compliance_score": 72,
-  "violations": [
-    {
-      "rule": "DATA_RETENTION",
-      "severity": "high",
-      "location": "Section 3.2",
-      "recommendation": "Add data retention period specification"
-    }
-  ]
-}
-```
-
-## Tech Stack
-
-- **Azure OpenAI**: AI-powered analysis
-- **Semantic Kernel**: AI orchestration
-- **pypdf**: PDF parsing
-- **python-docx**: Word document parsing
-- **Flask**: Web API framework
-- **Pydantic**: Data validation
-
-## Hackathon Team
-
-NY State AI Hackathon - January 2026
+Review the two test cases and return to [shared review and save](../WA-STATE-LAB.md#4-review-and-save-your-work).

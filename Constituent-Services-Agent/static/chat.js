@@ -263,7 +263,7 @@ function addErrorMessage(message) {
     bubble.className = 'message-bubble';
     bubble.innerHTML = `
         <p style="color: var(--danger);">⚠️ ${escapeHtml(message)}</p>
-        <p>Please try again or <button class="action-btn" onclick="handleAction({type: 'escalate'})">talk to a human agent</button>.</p>
+        <p>Please try again or consult the relevant agency's official website.</p>
     `;
 
     messageDiv.appendChild(bubble);
@@ -283,17 +283,13 @@ async function handleAction(action) {
                 body: JSON.stringify({ reason: 'User requested human assistance' }),
             });
 
-            if (response.ok) {
-                const data = await response.json();
-                addMessage('assistant',
-                    `You've been connected to our support queue. ` +
-                    `Estimated wait time: ${data.estimated_wait_time} minutes. ` +
-                    `Queue position: ${data.queue_position}. ` +
-                    `Your conversation history will be available to the agent.`
-                );
+            if (!response.ok) {
+                throw new Error(`Simulation failed: ${response.status}`);
             }
+            const data = await response.json();
+            addMessage('assistant', data.message);
         } catch (error) {
-            addErrorMessage('Failed to connect to support queue. Please try again.');
+            addErrorMessage('The referral simulation failed. No support queue is connected.');
         }
     } else if (action.type === 'link') {
         window.open(action.value, '_blank', 'noopener,noreferrer');

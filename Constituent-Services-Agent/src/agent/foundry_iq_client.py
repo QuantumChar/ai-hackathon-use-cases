@@ -74,40 +74,23 @@ class MockFoundryIQKnowledgeBase(BaseFoundryIQKnowledgeBase):
     MOCK_RESPONSES = {
         "snap": {
             "answer": (
-                "To apply for SNAP (Supplemental Nutrition Assistance Program) benefits "
-                "in New York State, you can:\n\n"
-                "1. **Online**: Apply through myBenefits.ny.gov\n"
-                "2. **In Person**: Visit your local Department of Social Services office\n"
-                "3. **By Phone**: Call the OTDA Hotline at 1-800-342-3009\n\n"
-                "**Eligibility Requirements**:\n"
-                "- Must be a NY State resident\n"
-                "- Must meet income guidelines (varies by household size)\n"
-                "- Must be a U.S. citizen or qualified non-citizen\n\n"
-                "**Required Documents**:\n"
-                "- Proof of identity\n"
-                "- Proof of income\n"
-                "- Proof of residency\n"
-                "- Social Security numbers for household members"
+                "Washington calls its SNAP food assistance program Basic Food. "
+                "See the Washington Department of Social and Health Services "
+                "for current application options and requirements. This training "
+                "example cannot determine your eligibility."
             ),
             "citations": [
                 {
-                    "title": "SNAP Benefits Application Guide",
-                    "agency": "OTDA",
-                    "url": "https://otda.ny.gov/programs/snap/apply.asp",
-                    "quote": "Apply online at myBenefits.ny.gov or visit your local DSS office.",
+                    "title": "Basic Food Benefits",
+                    "agency": "Washington Department of Social and Health Services",
+                    "url": "https://www.dshs.wa.gov/family-food-and-housing-services/food-assistance/basic-food-benefits",
+                    "quote": "",
                     "relevance": 0.95,
-                },
-                {
-                    "title": "SNAP Eligibility Requirements",
-                    "agency": "OTDA",
-                    "url": "https://otda.ny.gov/programs/snap/eligibility.asp",
-                    "quote": "Income eligibility varies by household size and composition.",
-                    "relevance": 0.88,
                 },
             ],
             "confidence": 0.92,
         },
-        "dmv": {
+        "driver_license": {
             "answer": (
                 "For Washington driver's license renewal, start with the "
                 "Washington State Department of Licensing's official guidance. "
@@ -127,59 +110,33 @@ class MockFoundryIQKnowledgeBase(BaseFoundryIQKnowledgeBase):
         },
         "unemployment": {
             "answer": (
-                "To file for unemployment insurance in New York State:\n\n"
-                "**Online Filing** (Fastest):\n"
-                "1. Visit labor.ny.gov\n"
-                "2. Create or sign in to your NY.gov ID account\n"
-                "3. Complete the unemployment application\n"
-                "4. Certify for benefits weekly\n\n"
-                "**By Phone**: 1-888-209-8124\n"
-                "- Monday-Friday, 8:00 AM - 5:00 PM\n\n"
-                "**Eligibility**:\n"
-                "- Must have lost job through no fault of your own\n"
-                "- Must have earned enough wages\n"
-                "- Must be ready, willing, and able to work\n"
-                "- Must actively search for work"
+                "For Washington unemployment benefits, consult the Employment "
+                "Security Department's application guidance. This training "
+                "example cannot check a claim or determine eligibility."
             ),
             "citations": [
                 {
-                    "title": "Unemployment Insurance Filing Guide",
-                    "agency": "DOL",
-                    "url": "https://dol.ny.gov/unemployment/file-your-first-claim",
-                    "quote": "File online at labor.ny.gov for fastest processing.",
+                    "title": "Applying for unemployment benefits",
+                    "agency": "Washington Employment Security Department",
+                    "url": "https://esd.wa.gov/get-financial-help/unemployment-benefits/applying-unemployment-benefits",
+                    "quote": "",
                     "relevance": 0.93,
-                },
-                {
-                    "title": "UI Eligibility Requirements",
-                    "agency": "DOL",
-                    "url": "https://dol.ny.gov/unemployment/eligibility",
-                    "quote": "You must have lost your job through no fault of your own.",
-                    "relevance": 0.85,
                 },
             ],
             "confidence": 0.88,
         },
         "medicaid": {
             "answer": (
-                "Medicaid provides free or low-cost health coverage for eligible "
-                "New York residents.\n\n"
-                "**How to Apply**:\n"
-                "1. **Online**: NY State of Health (nystateofhealth.ny.gov)\n"
-                "2. **Phone**: 1-855-355-5777\n"
-                "3. **In Person**: Local Department of Social Services\n\n"
-                "**Eligibility** (2026 Guidelines):\n"
-                "- Single adult: Up to $20,121/year\n"
-                "- Family of 4: Up to $41,400/year\n"
-                "- Pregnant women and children: Higher limits apply\n\n"
-                "**Note**: This is preliminary guidance only. Final eligibility "
-                "is determined during the application process."
+                "Washington Apple Health is Medicaid coverage. Consult the "
+                "Washington Health Care Authority for current application and "
+                "renewal options. This training example cannot determine eligibility."
             ),
             "citations": [
                 {
-                    "title": "Medicaid Eligibility",
-                    "agency": "DOH",
-                    "url": "https://health.ny.gov/health_care/medicaid/",
-                    "quote": "Apply through NY State of Health marketplace.",
+                    "title": "Apply for or renew coverage",
+                    "agency": "Washington Health Care Authority",
+                    "url": "https://www.hca.wa.gov/free-or-low-cost-health-care/apply-or-renew-coverage",
+                    "quote": "",
                     "relevance": 0.91,
                 },
             ],
@@ -191,10 +148,9 @@ class MockFoundryIQKnowledgeBase(BaseFoundryIQKnowledgeBase):
         "answer": (
             "I don't have specific information about that topic in my knowledge base. "
             "For the most accurate and up-to-date information, I recommend:\n\n"
-            "1. Visiting NY.gov for general state services\n"
-            "2. Contacting the relevant agency directly\n"
-            "3. Calling 311 (in NYC) or your local government office\n\n"
-            "Would you like me to help you find contact information for a specific agency?"
+            "1. Visiting WA.gov for general state services\n"
+            "2. Contacting the relevant Washington agency directly\n\n"
+            "Check that agency's official website for contact information."
         ),
         "citations": [],
         "confidence": 0.3,  # Low confidence triggers escalation offer
@@ -216,7 +172,11 @@ class MockFoundryIQKnowledgeBase(BaseFoundryIQKnowledgeBase):
         # Find matching response
         response_data = None
         if "driver" in question_lower and "license" in question_lower:
-            response_data = self.MOCK_RESPONSES["dmv"]
+            response_data = self.MOCK_RESPONSES["driver_license"]
+        elif "basic food" in question_lower:
+            response_data = self.MOCK_RESPONSES["snap"]
+        elif "apple health" in question_lower:
+            response_data = self.MOCK_RESPONSES["medicaid"]
         for keyword, data in self.MOCK_RESPONSES.items():
             if response_data is not None:
                 break

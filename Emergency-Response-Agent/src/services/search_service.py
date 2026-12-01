@@ -19,136 +19,35 @@ class SearchService:
         self._load_sample_data()
 
     def _load_sample_data(self):
-        """Load sample historical incident data."""
-        # Default sample incidents
+        """Load fictional scenarios, not records of real incidents."""
+        incident_types = [
+            "hurricane", "blackout", "public_health", "fire",
+            "flood", "earthquake", "terrorism",
+        ]
         sample_incidents = [
             HistoricalIncident(
-                id="hist_001",
-                incident_type="hurricane",
+                id=f"training_{index:03d}",
+                incident_type=incident_type,
                 severity=4,
-                date=datetime(2012, 10, 29),
-                location="New York City",
-                affected_population=8400000,
-                response_time_hours=2.5,
-                lessons_learned=[
-                    "Pre-positioned emergency supplies were critical",
-                    "Evacuation orders should be issued 48+ hours in advance",
-                    "Hospital evacuation requires specialized planning",
-                    "Fuel supply chains need backup plans",
-                ],
-                recommendations=[
-                    "Establish regional fuel reserves",
-                    "Improve hospital backup power systems",
-                    "Create shelter-in-place guidance for high-rises",
-                ],
-                outcome="Major flooding, 43 deaths in NYC, $19B damage",
-            ),
-            HistoricalIncident(
-                id="hist_002",
-                incident_type="blackout",
-                severity=3,
-                date=datetime(2003, 8, 14),
-                location="Northeast US",
-                affected_population=55000000,
+                date=datetime(2025, 1, index),
+                location="Fictional Washington training community",
+                affected_population=1000,
                 response_time_hours=1.0,
                 lessons_learned=[
-                    "Grid interdependencies need better monitoring",
-                    "Traffic management was a major challenge",
-                    "Communication systems need backup power",
+                    "Fictional exercise: review data quality and coordination assumptions."
                 ],
                 recommendations=[
-                    "Invest in grid modernization",
-                    "Establish manual traffic control protocols",
-                    "Ensure cell tower backup generators",
+                    "Discuss the simulation with qualified emergency management staff."
                 ],
-                outcome="55 million affected, $6B economic loss, 11 deaths",
-            ),
-            HistoricalIncident(
-                id="hist_003",
-                incident_type="public_health",
-                severity=5,
-                date=datetime(2020, 3, 1),
-                location="New York City",
-                affected_population=8400000,
-                response_time_hours=168.0,  # ~1 week for full response
-                lessons_learned=[
-                    "PPE stockpiles were insufficient",
-                    "Hospital surge capacity needs improvement",
-                    "Remote work infrastructure proved critical",
-                    "Contact tracing requires massive workforce",
-                ],
-                recommendations=[
-                    "Maintain 90-day PPE stockpile",
-                    "Develop field hospital deployment plans",
-                    "Establish testing infrastructure framework",
-                ],
-                outcome="Major pandemic response, 30,000+ deaths in NYC",
-            ),
-            HistoricalIncident(
-                id="hist_004",
-                incident_type="fire",
-                severity=4,
-                date=datetime(2017, 12, 28),
-                location="Bronx, NYC",
-                affected_population=200,
-                response_time_hours=0.1,
-                lessons_learned=[
-                    "Space heater safety education is critical",
-                    "High-rise fires require specialized response",
-                    "Smoke spread faster than fire",
-                ],
-                recommendations=[
-                    "Increase fire safety inspections in winter",
-                    "Distribute smoke detectors to vulnerable populations",
-                ],
-                outcome="12 deaths, 200+ displaced",
-            ),
-            HistoricalIncident(
-                id="hist_005",
-                incident_type="flood",
-                severity=3,
-                date=datetime(2021, 9, 1),
-                location="NYC Metropolitan Area",
-                affected_population=500000,
-                response_time_hours=0.5,
-                lessons_learned=[
-                    "Basement apartments are high risk during flash floods",
-                    "Subway flooding requires rapid response",
-                    "Storm drains need proactive clearing",
-                ],
-                recommendations=[
-                    "Improve basement apartment regulations",
-                    "Install flood sensors in subway system",
-                    "Create rapid storm drain clearing protocols",
-                ],
-                outcome="13 deaths from basement flooding, major transit disruption",
-            ),
-            HistoricalIncident(
-                id="hist_006",
-                incident_type="terrorism",
-                severity=5,
-                date=datetime(2001, 9, 11),
-                location="Lower Manhattan, NYC",
-                affected_population=500000,
-                response_time_hours=0.25,
-                lessons_learned=[
-                    "First responder communication was fragmented",
-                    "Building evacuation protocols needed improvement",
-                    "Dust and debris created long-term health issues",
-                ],
-                recommendations=[
-                    "Unify first responder radio systems",
-                    "Establish comprehensive evacuation training",
-                    "Provide respiratory protection for first responders",
-                ],
-                outcome="2,977 deaths, massive economic impact",
-            ),
+                outcome="Fictional training scenario, not an actual incident.",
+            )
+            for index, incident_type in enumerate(incident_types, start=1)
         ]
 
         for incident in sample_incidents:
             self.incidents[incident.id] = incident
 
-        logger.info(f"Loaded {len(self.incidents)} historical incidents")
+        logger.info(f"Loaded {len(self.incidents)} fictional training scenarios")
 
     def search_historical_incidents(
         self,

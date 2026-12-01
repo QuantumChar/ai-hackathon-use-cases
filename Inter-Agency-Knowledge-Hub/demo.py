@@ -4,7 +4,7 @@
 This demo showcases:
 1. Cross-agency document search
 2. Permission-aware result filtering
-3. Citation tracking for LOADinG Act compliance
+3. Citation examples, not proof of compliance
 4. Cross-reference identification
 5. Human-in-the-loop review flagging
 """
@@ -31,15 +31,15 @@ async def demo_search_service():
     users = {
         "admin": UserPermissions.from_groups(
             user_id="admin-001",
-            email="admin@oti.ny.gov",
+            email="admin@example.org",
             groups=["AllAgencies_Admin"],
             display_name="System Admin",
         ),
-        "dmv_staff": UserPermissions.from_groups(
-            user_id="dmv-001",
-            email="staff@dmv.ny.gov",
-            groups=["DMV_Staff"],
-            display_name="DMV Staff",
+        "dol_staff": UserPermissions.from_groups(
+            user_id="dol-001",
+            email="staff@example.org",
+            groups=["DOL_Staff"],
+            display_name="Fictional DOL Staff",
         ),
         "public": UserPermissions.from_groups(
             user_id="public-001",
@@ -67,22 +67,22 @@ async def demo_search_service():
         print(f"     Score: {result.relevance_score:.2f}")
         print(f"     Citation: {result.citation.citation_format[:80]}...")
 
-    # Demo 2: DMV staff search (limited by permissions)
-    print("\n--- Demo 2: DMV Staff Search (Permission-Limited) ---")
+    # Demo 2: Simulated DOL staff search
+    print("\n--- Demo 2: Fictional DOL Staff Search (Permission-Limited) ---")
     print("Query: 'remote work policy'")
-    print(f"User: {users['dmv_staff'].display_name} ({users['dmv_staff'].email})")
+    print(f"User: {users['dol_staff'].display_name} ({users['dol_staff'].email})")
 
-    response = await search_service.search(query, users["dmv_staff"])
+    response = await search_service.search(query, users["dol_staff"])
 
     print(f"\nResults: {response.total_results} documents found")
-    print(f"Agencies accessible: {[a.value for a in users['dmv_staff'].agencies]}")
+    print(f"Agencies accessible: {[a.value for a in users['dol_staff'].agencies]}")
 
     # Demo 3: Public user search (public documents only)
     print("\n--- Demo 3: Public User Search (Public Only) ---")
-    print("Query: 'eligibility requirements'")
+    print("Query: 'Basic Food benefits'")
     print(f"User: {users['public'].display_name}")
 
-    query = SearchQuery(query="eligibility requirements")
+    query = SearchQuery(query="Basic Food benefits")
     response = await search_service.search(query, users["public"])
 
     print(f"\nResults: {response.total_results} documents found")
@@ -104,15 +104,15 @@ async def demo_cross_references():
 
     admin = UserPermissions.from_groups(
         user_id="admin-001",
-        email="admin@oti.ny.gov",
+        email="admin@example.org",
         groups=["AllAgencies_Admin"],
     )
 
-    # Find cross-references for DMV remote work policy
-    print("\n--- Finding Related Policies for DMV Remote Work Policy ---")
+    # Find cross-references for a fictional DOL example
+    print("\n--- Finding Related Fictional DOL Examples ---")
 
     request = CrossReferenceRequest(
-        document_id="dmv-001",
+        document_id="dol-001",
         min_confidence=0.5,
         max_results=5,
     )
@@ -149,8 +149,8 @@ async def demo_review_flagging():
 
     user = UserPermissions.from_groups(
         user_id="user-001",
-        email="user@agency.ny.gov",
-        groups=["DMV_Staff", "DOL_Staff", "DOH_Staff"],
+        email="user@example.org",
+        groups=["DOL_Staff", "ESD_Staff", "DOH_Staff"],
     )
 
     # Demo query that triggers review
@@ -159,7 +159,7 @@ async def demo_review_flagging():
     # Query 1: Multi-agency query
     query1 = SearchQuery(
         query="confidential personnel records",
-        agencies=[Agency.DMV, Agency.DOL, Agency.DOH, Agency.OTDA],
+        agencies=[Agency.DOL, Agency.ESD, Agency.DOH, Agency.DSHS],
     )
 
     # Create mock response
@@ -208,13 +208,13 @@ async def demo_permission_filter():
     # Different user types
     users = {
         "Admin": UserPermissions.from_groups(
-            "admin", "admin@ny.gov", ["AllAgencies_Admin"]
+            "admin", "admin@example.org", ["AllAgencies_Admin"]
         ),
-        "DMV Manager": UserPermissions.from_groups(
-            "mgr", "mgr@dmv.ny.gov", ["DMV_Manager"]
+        "DOL Manager": UserPermissions.from_groups(
+            "mgr", "mgr@example.org", ["DOL_Manager"]
         ),
-        "DMV Staff": UserPermissions.from_groups(
-            "staff", "staff@dmv.ny.gov", ["DMV_Staff"]
+        "DOL Staff": UserPermissions.from_groups(
+            "staff", "staff@example.org", ["DOL_Staff"]
         ),
         "Public": UserPermissions.from_groups(
             "public", "citizen@email.com", []
@@ -232,14 +232,14 @@ async def demo_permission_filter():
     print("\n--- Document Access Matrix ---")
 
     test_cases = [
-        (Agency.DMV, DocumentClassification.PUBLIC, ["DMV_Staff"]),
-        (Agency.DMV, DocumentClassification.INTERNAL, ["DMV_Staff"]),
-        (Agency.DMV, DocumentClassification.RESTRICTED, ["DMV_Manager"]),
-        (Agency.DMV, DocumentClassification.CONFIDENTIAL, ["DMV_Admin"]),
+        (Agency.DOL, DocumentClassification.PUBLIC, ["DOL_Staff"]),
         (Agency.DOL, DocumentClassification.INTERNAL, ["DOL_Staff"]),
+        (Agency.DOL, DocumentClassification.RESTRICTED, ["DOL_Manager"]),
+        (Agency.DOL, DocumentClassification.CONFIDENTIAL, ["DOL_Admin"]),
+        (Agency.ESD, DocumentClassification.INTERNAL, ["ESD_Staff"]),
     ]
 
-    print(f"\n{'Document':<40} {'Admin':<8} {'DMV Mgr':<8} {'DMV Staff':<10} {'Public':<8}")
+    print(f"\n{'Document':<40} {'Admin':<8} {'DOL Mgr':<8} {'DOL Staff':<10} {'Public':<8}")
     print("-" * 80)
 
     for agency, classification, groups in test_cases:
@@ -259,18 +259,18 @@ async def demo_citation_builder():
     from src.models.enums import Agency
 
     print("\n" + "=" * 60)
-    print("  DEMO: Citation Building (LOADinG Act Compliance)")
+    print("  DEMO: Citation Building (training only)")
     print("=" * 60)
 
     builder = CitationBuilder()
 
     # Build a citation
     citation = builder.build_citation(
-        document_id="dmv-policy-001",
-        title="Remote Work Policy for DMV Employees",
-        agency=Agency.DMV,
-        publication_date=datetime(2024, 1, 15),
-        version="2.0",
+        document_id="dol-003",
+        title="Renew driver license",
+        agency=Agency.DOL,
+        publication_date=None,
+        source_url="https://dol.wa.gov/driver-licenses-and-permits/renew-or-replace-driver-license/renew-driver-license",
     )
 
     print("\n--- Citation Formats ---")
@@ -292,12 +292,12 @@ async def main():
     """Run all demos."""
     print("\n" + "=" * 60)
     print("  INTER-AGENCY KNOWLEDGE HUB - INTERACTIVE DEMO")
-    print("  Cross-Agency Document Search System")
+    print("  Washington training simulation; no real authentication or compliance determination")
     print("=" * 60)
     print("\nThis demo showcases the key features of the Knowledge Hub:")
     print("  1. Cross-agency search with relevance ranking")
     print("  2. Permission-aware result filtering")
-    print("  3. LOADinG Act citation compliance")
+    print("  3. Citation examples requiring human verification")
     print("  4. Cross-reference detection")
     print("  5. Human-in-the-loop review flagging")
 
@@ -315,7 +315,7 @@ async def main():
         print("  python -m src.main")
         print("\nAvailable mock authentication tokens:")
         print("  - admin-token: Full admin access")
-        print("  - dmv-staff-token: DMV staff access")
+        print("  - dol-staff-token: fictional DOL staff access")
         print("  - multi-agency-token: Multi-agency access")
         print()
 
@@ -324,6 +324,9 @@ async def main():
         import traceback
         traceback.print_exc()
         sys.exit(1)
+    finally:
+        from src.db.database import close_database
+        await close_database()
 
 
 if __name__ == "__main__":

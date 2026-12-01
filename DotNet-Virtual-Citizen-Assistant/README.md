@@ -1,178 +1,55 @@
-# NYC Virtual Citizen Assistant
+# .NET virtual assistant: show missing source links
 
-[![Status](https://img.shields.io/badge/Status-Production%20Ready-success.svg)](#)
-[![Tests](https://img.shields.io/badge/Tests-22%20Passing-brightgreen.svg)](#running-tests)
-[![.NET 9](https://img.shields.io/badge/.NET-9.0-512BD4.svg)](https://dotnet.microsoft.com)
+**Goal:** Use Copilot to improve the way a local ASP.NET training app shows
+missing source information. It uses mock search and chat, not a deployed
+agent or live model.
 
-A RAG-powered AI assistant for NYC government services built with .NET 9, Semantic Kernel, and Azure AI Services.
+**Runtime warning:** This inherited sample targets **.NET 9**, which reached
+end of support on November 10, 2026. Run it only if your organization
+approves an isolated training exception and the required SDK/runtime and
+NuGet feed are available. Otherwise choose the [Python virtual assistant](../Virtual-Citizen-Assistant/README.md).
+The [main workshop's separate .NET upgrade path](https://github.com/QuantumChar/WA-State-Mod-Days-Track3)
+starts from a different sample.
 
-## Features
+## Run
 
-- **AI Chat Assistant**: Conversational interface with source citations
-- **Document Search**: Semantic, keyword, and hybrid search modes
-- **Category Browser**: Visual grid layout for service categories
-- **Document Details**: Full content view with print and share
-- **Data Upload Utility**: Batch upload documents to Azure AI Search
-
-## Project Structure
-
-```
-DotNet-Virtual-Citizen-Assistant/
-├── VirtualCitizenAgent/           # Main web application
-│   ├── Controllers/               # MVC and API controllers
-│   ├── Models/                    # Data models
-│   ├── Services/                  # Business logic
-│   ├── Plugins/                   # Semantic Kernel plugins
-│   ├── Views/                     # Razor views
-│   └── wwwroot/                   # Static assets
-├── AzureSearchUploader/           # Data upload utility
-│   ├── Models/                    # Upload models
-│   ├── Services/                  # Upload service
-│   └── Data/                      # Sample JSON data
-└── VirtualCitizenAgent.Tests/     # Unit and integration tests
-```
-
-## Prerequisites
-
-- .NET 9.0 SDK
-- Azure AI Search (optional - mock mode available)
-- Azure OpenAI (optional - mock mode available)
-
-## Quick Start
-
-### 1. Run in Mock Mode (No Azure Required)
-
-```bash
-cd DotNet-Virtual-Citizen-Assistant
-dotnet restore
-dotnet run --project VirtualCitizenAgent
-```
-
-Open http://localhost:5000 in your browser.
-
-### 2. Configure Azure Services (Optional)
-
-**Option A: Edit appsettings.json**
-
-Edit `VirtualCitizenAgent/appsettings.json`:
-
-```json
-{
-  "SearchConfiguration": {
-    "Endpoint": "https://your-search.search.windows.net",
-    "IndexName": "citizen-services",
-    "ApiKey": "your-search-api-key",
-    "UseMockService": false
-  },
-  "OpenAI": {
-    "Endpoint": "https://your-resource-name.openai.azure.com",
-    "ApiKey": "your-openai-api-key",
-    "DeploymentName": "gpt-4o",
-    "UseMockService": false
-  }
-}
-```
-
-**Option B: Use Environment Variables**
+Complete the working-copy steps in [the shared guide](../WA-STATE-LAB.md#1-create-your-own-working-copy).
+With an approved exception, open a terminal at the repository root:
 
 ```powershell
-# Windows PowerShell
-$env:OpenAI__Endpoint = "https://your-resource-name.openai.azure.com"
-$env:OpenAI__ApiKey = "your-api-key"
-$env:OpenAI__DeploymentName = "gpt-4o"
-$env:OpenAI__UseMockService = "false"
-$env:SearchConfiguration__Endpoint = "https://your-search.search.windows.net"
-$env:SearchConfiguration__ApiKey = "your-search-key"
-$env:SearchConfiguration__UseMockService = "false"
+cd .\DotNet-Virtual-Citizen-Assistant
+dotnet --version
+dotnet test .\VirtualCitizenAgent.sln
+dotnet run --project .\VirtualCitizenAgent
 ```
 
-```bash
-# Mac/Linux
-export OpenAI__Endpoint="https://your-resource-name.openai.azure.com"
-export OpenAI__ApiKey="your-api-key"
-export OpenAI__DeploymentName="gpt-4o"
-export OpenAI__UseMockService="false"
+The SDK may restore packages from NuGet. Open the localhost URL printed by
+the app, select **Search**, and search for `parking`. Open the local parking
+example: it has no source URL because local rules vary. Stop the app with
+`Ctrl+C` before running tests again. Do not configure cloud credentials.
+
+## Plan and improve
+
+Ask Copilot:
+
+```text
+Trace the mock parking document in SearchService.cs to the document details
+view. Plan a small change that displays "Source URL not provided" when the
+document has no URL, while retaining the existing View Original link when a
+URL exists. Add an end-to-end test for the parking document and preserve the
+Washington license source. Do not invent a local agency URL or policy.
+Do not edit yet.
 ```
 
-**Where to find these values:**
-1. Go to [Azure Portal](https://portal.azure.com) → Your Azure OpenAI resource
-2. **Keys and Endpoint** → Copy Endpoint and Key
-3. **Model deployments** in Azure AI Studio → Note your deployment name (e.g., `gpt-4o`)
+Review the plan, then authorize the view change and focused test. Re-run
+the app and confirm the parking page shows the missing-source message.
 
-### 3. Upload Documents (Optional)
+## Test and review
 
-```bash
-cd AzureSearchUploader
-dotnet run
+```powershell
+dotnet test .\VirtualCitizenAgent.sln
 ```
 
-## API Endpoints
-
-### Chat
-- `POST /api/chat` - Send a message
-- `POST /api/chat/session` - Create a session
-- `GET /api/chat/session/{id}` - Get session history
-- `DELETE /api/chat/session/{id}` - Delete a session
-
-### Search
-- `GET /api/search?query={query}` - Search documents
-- `GET /api/search/semantic?query={query}` - Semantic search
-- `GET /api/search/documents/{id}` - Get document by ID
-- `GET /api/search/documents/recent` - Get recent documents
-
-### Categories
-- `GET /api/categories` - List all categories
-- `GET /api/categories/{name}` - Get category details
-
-### Health
-- `GET /api/health` - Health check
-- `GET /api/health/ready` - Readiness check
-
-## Running Tests
-
-```bash
-cd DotNet-Virtual-Citizen-Assistant
-dotnet test
-```
-
-## Technology Stack
-
-- **.NET 9.0** - Web framework
-- **ASP.NET Core MVC** - Web application
-- **Semantic Kernel 1.65** - AI orchestration
-- **Azure AI Search** - Document search
-- **Azure OpenAI** - Chat completions
-- **Bootstrap 5.3** - UI framework
-- **Font Awesome 6** - Icons
-- **xUnit + FluentAssertions** - Testing (22 tests)
-
-## Architecture
-
-```
-┌─────────────────┐     ┌──────────────────┐
-│   Browser       │────▶│  ASP.NET Core    │
-└─────────────────┘     │     MVC          │
-                        └────────┬─────────┘
-                                 │
-         ┌───────────────────────┼───────────────────────┐
-         │                       │                       │
-         ▼                       ▼                       ▼
-┌─────────────────┐   ┌─────────────────┐   ┌─────────────────┐
-│  ChatService    │   │  SearchService  │   │ CategoryService │
-└────────┬────────┘   └────────┬────────┘   └────────┬────────┘
-         │                     │                     │
-         │                     ▼                     │
-         │            ┌─────────────────┐            │
-         └───────────▶│ Azure AI Search │◀───────────┘
-                      └─────────────────┘
-         │
-         ▼
-┌─────────────────┐
-│  Azure OpenAI   │
-│ (Semantic Kernel)│
-└─────────────────┘
-```
-
-## Hackathon Team
-
-NY State AI Hackathon - January 2026
+Confirm the new and existing tests pass. Building this inherited project
+modifies some already tracked `bin` and `obj` files; **leave them unstaged**
+and stage only your source and test edits. Return to [shared review and save](../WA-STATE-LAB.md#4-review-and-save-your-work).

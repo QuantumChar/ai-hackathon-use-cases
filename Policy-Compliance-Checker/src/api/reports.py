@@ -19,6 +19,7 @@ def create_reports_blueprint(report_service: ReportService) -> Blueprint:
 
         return jsonify({
             "id": report.id,
+            "training_notice": report.training_notice,
             "document_id": report.document_id,
             "document_name": report.document_name,
             "summary": {
@@ -88,6 +89,7 @@ def create_reports_blueprint(report_service: ReportService) -> Blueprint:
             "reports": [
                 {
                     "id": r.id,
+                    "training_notice": r.training_notice,
                     "document_id": r.document_id,
                     "document_name": r.document_name,
                     "compliance_score": r.summary.compliance_score,

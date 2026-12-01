@@ -13,6 +13,11 @@ from ..services.traffic_service import TrafficService
 from ..services.search_service import SearchService
 
 
+TRAINING_NOTICE = (
+    "Training prototype only; data may be simulated. Do not use for emergency response."
+)
+
+
 def async_route(f):
     """Decorator to run async functions in Flask routes."""
     @wraps(f)
@@ -130,6 +135,7 @@ def create_api_blueprint(coordinator: EmergencyResponseCoordinator) -> Blueprint
             plan = await coordinator.coordinate_response(scenario_id)
             return jsonify({
                 "id": plan.id,
+                "training_notice": plan.training_notice,
                 "scenario_id": plan.scenario_id,
                 "lead_agency": plan.lead_agency,
                 "supporting_agencies": plan.supporting_agencies,
@@ -163,6 +169,7 @@ def create_api_blueprint(coordinator: EmergencyResponseCoordinator) -> Blueprint
 
         return jsonify({
             "id": plan.id,
+            "training_notice": plan.training_notice,
             "scenario_id": plan.scenario_id,
             "lead_agency": plan.lead_agency,
             "supporting_agencies": plan.supporting_agencies,
@@ -187,6 +194,7 @@ def create_api_blueprint(coordinator: EmergencyResponseCoordinator) -> Blueprint
 
         weather = weather_service.get_current_conditions(lat, lon)
         return jsonify({
+            "training_notice": TRAINING_NOTICE,
             "temperature_f": weather.temperature_f,
             "feels_like_f": weather.feels_like_f,
             "humidity_percent": weather.humidity_percent,
@@ -209,6 +217,7 @@ def create_api_blueprint(coordinator: EmergencyResponseCoordinator) -> Blueprint
 
         forecasts = weather_service.get_forecast(lat, lon, hours)
         return jsonify({
+            "training_notice": TRAINING_NOTICE,
             "location": {"lat": lat, "lon": lon},
             "hours": len(forecasts),
             "forecasts": [
@@ -235,6 +244,7 @@ def create_api_blueprint(coordinator: EmergencyResponseCoordinator) -> Blueprint
         risk = weather_service.assess_weather_risk(weather)
 
         return jsonify({
+            "training_notice": TRAINING_NOTICE,
             "current_conditions": {
                 "temperature_f": weather.temperature_f,
                 "wind_speed_mph": weather.wind_speed_mph,
@@ -258,6 +268,7 @@ def create_api_blueprint(coordinator: EmergencyResponseCoordinator) -> Blueprint
         routes = traffic_service.optimize_evacuation_routes(zone)
 
         return jsonify({
+            "training_notice": TRAINING_NOTICE,
             "zone": zone,
             "routes": [
                 {
@@ -283,7 +294,7 @@ def create_api_blueprint(coordinator: EmergencyResponseCoordinator) -> Blueprint
         hours = data.get("hours", 12)
 
         capacity = traffic_service.calculate_evacuation_capacity(zone, hours)
-        return jsonify(capacity)
+        return jsonify({**capacity, "training_notice": TRAINING_NOTICE})
 
     @api.route("/traffic/conditions", methods=["GET"])
     def get_traffic():
@@ -292,6 +303,7 @@ def create_api_blueprint(coordinator: EmergencyResponseCoordinator) -> Blueprint
         conditions = traffic_service.get_traffic_conditions(route_id)
 
         return jsonify({
+            "training_notice": TRAINING_NOTICE,
             "conditions": [
                 {
                     "route_name": c.route_name,
@@ -307,7 +319,7 @@ def create_api_blueprint(coordinator: EmergencyResponseCoordinator) -> Blueprint
     def get_transit():
         """Get public transportation status."""
         status = traffic_service.get_public_transportation_status()
-        return jsonify(status)
+        return jsonify({**status, "training_notice": TRAINING_NOTICE})
 
     # Historical incident endpoints
     @api.route("/historical/search", methods=["GET"])
@@ -328,6 +340,7 @@ def create_api_blueprint(coordinator: EmergencyResponseCoordinator) -> Blueprint
         )
 
         return jsonify({
+            "training_notice": TRAINING_NOTICE,
             "query": query,
             "results": [
                 {
@@ -353,6 +366,7 @@ def create_api_blueprint(coordinator: EmergencyResponseCoordinator) -> Blueprint
             return jsonify({"error": "Incident not found"}), 404
 
         return jsonify({
+            "training_notice": TRAINING_NOTICE,
             "id": incident.id,
             "incident_type": incident.incident_type,
             "severity": incident.severity,
@@ -369,6 +383,6 @@ def create_api_blueprint(coordinator: EmergencyResponseCoordinator) -> Blueprint
     def get_statistics():
         """Get historical incident statistics."""
         stats = search_service.get_statistics()
-        return jsonify(stats)
+        return jsonify({**stats, "training_notice": TRAINING_NOTICE})
 
     return api

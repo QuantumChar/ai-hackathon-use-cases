@@ -29,7 +29,15 @@
                     <span class="badge bg-secondary">@Model.SubCategory</span>
                 }
                 <span class="badge bg-light text-dark">
-                    <i class="fas fa-calendar me-1"></i>Updated: @Model.LastUpdated.ToString("MMM d, yyyy")
+                    <i class="fas fa-calendar me-1"></i>
+                    @if (Model.LastUpdated is { } updated)
+                    {
+                        <text>Source updated: @updated.ToString("MMM d, yyyy")</text>
+                    }
+                    else
+                    {
+                        <text>Source update date not provided</text>
+                    }
                 </span>
                 @if (Model.Tags != null)
                 {

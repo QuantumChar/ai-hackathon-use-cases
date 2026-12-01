@@ -1,4 +1,4 @@
-# NYC Citizen Assistant Configuration Settings
+# Washington public-service assistant training configuration
 
 import os
 import secrets
@@ -40,7 +40,7 @@ class Config:
     DEBUG = os.getenv("DEBUG", "False").lower() == "true"
     
     # City API Settings (for mock services)
-    CITY_API_BASE_URL = os.getenv("CITY_API_BASE_URL", "https://api.nyc.gov")
+    CITY_API_BASE_URL = os.getenv("CITY_API_BASE_URL", "")
     CITY_API_KEY = os.getenv("CITY_API_KEY")
     
     # Application Settings with safe conversion

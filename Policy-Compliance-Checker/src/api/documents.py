@@ -125,6 +125,7 @@ def create_documents_blueprint(
 
             return jsonify({
                 "report_id": report.id,
+                "training_notice": report.training_notice,
                 "document_id": report.document_id,
                 "compliance_score": report.summary.compliance_score,
                 "violations": {

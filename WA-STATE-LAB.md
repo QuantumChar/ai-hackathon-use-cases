@@ -1,114 +1,124 @@
-# Exercise 4: Washington public-service assistant with Copilot
+# Exercise 4: Explore a Washington public-service prototype with Copilot
 
-**Goal:** Explore and improve a constituent-services prototype using GitHub
-Copilot. The starter includes one Washington driver's-license renewal example
-linked to the [Washington Department of Licensing](https://dol.wa.gov/driver-licenses-and-permits/renew-or-replace-driver-license/renew-driver-license).
-You will trace the mock, add a safe response for an unsupported question, test
-it, and review your changes. The example uses fixed responses, **not a live
-Foundry agent or an AI model**.
+**Outcome:** Run one local training example, use GitHub Copilot to plan and
+implement a small improvement, test it, and review and save your work.
+Choose one of the seven paths in the [exercise list](README.md#practice-paths)
+or the table on the [repository home page](README.md). Each path has its own
+step-by-step task and expected result.
 
-**Safety:** Training only; no real resident information, credentials, decisions
-or production deployment. The other upstream scenarios and the original system
-prompt still reference New York. Do not treat them as Washington guidance.
-Verify official sources and engage agency experts before any real-world use.
-Confidence values are simulated, not evidence that an answer is correct.
+Plan for up to 160 minutes including setup and a short demonstration. This is
+an estimate, not a measured completion time. These examples use existing
+starter code, but you create your own working copy and environment from
+scratch. The core lab creates no Azure or Foundry resources.
 
-**Time:** Up to 160 minutes including setup; no timed rehearsal has been
-completed. **Needs:** GitHub and Copilot, VS Code, Git, Python 3.11+ and access
-to approved Python package feeds. No Azure resource or pre-created workspace is
-required. Public GitHub forks are public: do not put private material in them.
-If account policy blocks a fork or local installation, ask a coach.
+**You need:** an approved GitHub account and Copilot access, Git, VS Code with
+Copilot Chat, and network access to clone the repository. Python paths also
+need Python 3.11 or later and access to an approved Python package feed. The
+[.NET path](DotNet-Virtual-Citizen-Assistant/README.md) has a separate
+unsupported-runtime warning. Public forks are public: use only fictional or
+public information and never put secrets in prompts, files, or commits.
 
-## 1. Create your own working copy (20 minutes)
+## 1. Create your own working copy
 
-1. Sign in to GitHub. From the
-   [WA fork](https://github.com/QuantumChar/ai-hackathon-use-cases), select
-   **Fork > Create fork** under your approved account. If GitHub reports that
-   you already have a fork, open your existing fork and ask a coach to check
-   its starting version. Do not write to the shared workshop fork.
-2. On your fork, choose **Code > HTTPS** and copy the URL. In VS Code use
-   **Git: Clone**, paste the URL, choose a writable folder and **Open** it.
-   Open `WA-STATE-LAB.md` and Copilot Chat in that folder.
-3. Ask Copilot:
+1. Sign in to GitHub and open the
+   [Washington fork](https://github.com/QuantumChar/ai-hackathon-use-cases).
+   Select **Fork**, choose an approved account, and select **Create fork**.
+   If you already have a fork, ask a coach to help check its starting state;
+   do not overwrite existing work.
+2. On **your fork**, select **Code > HTTPS** and copy the URL. In VS Code,
+   open the Command Palette, choose **Git: Clone**, paste the URL, choose a
+   writable folder, and open the cloned folder. Open a terminal in VS Code.
+3. Confirm that the URL printed by `git remote -v` belongs to your fork, not
+   the shared workshop repository. Then create a branch:
 
-   ```text
-   Read WA-STATE-LAB.md. Check Python, Git and my repository origin without
-   changing files. Confirm whether my origin is my own fork, not QuantumChar's.
-   List missing dependencies and explain the commands below. Do not install,
-   edit, commit or deploy anything yet.
+   ```powershell
+   git switch -c wa-training-exercise
    ```
 
-## 2. Run and understand the mock (30 minutes)
+   If the branch already exists, choose a different name; do not overwrite it.
+4. Open Copilot Chat and ask:
 
-Open a VS Code terminal in the repo root. Review the commands before running;
-on Windows PowerShell:
+   ```text
+   Read WA-STATE-LAB.md and the README for my chosen exercise. Explain the
+   setup commands and identify the files and tests involved. Do not edit,
+   install, commit, or deploy anything yet.
+   ```
+
+## 2. Set up Python once
+
+For a Python path, run these commands **from the cloned repository root**.
+The first two commands should print versions. Stop and ask a coach if a tool
+or package feed is unavailable.
+
+Windows PowerShell:
 
 ```powershell
-cd .\Constituent-Services-Agent
+python --version
+git --version
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe demo.py
+.\.venv\Scripts\python.exe -m pip install -r requirements-training.txt
+$env:USE_MOCK_SERVICES = "true"
 ```
 
-For macOS/Linux, use `python3`, then `.venv/bin/python -m pip install -r
-requirements.txt` and `.venv/bin/python demo.py`. Type `n` when the demo offers
-interactive mode. The script runs both the Washington license example and
-**unadapted New York** examples; note the difference. If package installation
-fails, record the error and ask a coach; do not claim the demo ran.
+macOS/Linux terminal:
 
-Ask Copilot:
-
-```text
-Trace the driver's-license question from demo.py through ConstituentAgent to
-MockFoundryIQKnowledgeBase. Cite actual files and explain why this is a fixed
-mock rather than a live model. Identify the WA citation, any remaining NY
-content, and what the calculated confidence does and does not prove. No edits.
+```bash
+python3 --version
+git --version
+python3 -m venv .venv
+./.venv/bin/python -m pip install -r requirements-training.txt
+export USE_MOCK_SERVICES=true
 ```
 
-Open the files and official source yourself. Record one limitation in your notes.
+The environment and dependencies are local to your working copy. They require
+no Azure sign-in. In the project instructions, macOS/Linux users replace
+`..\.venv\Scripts\python.exe` with `../.venv/bin/python` and use `/` in paths.
+Do not install packages or create cloud resources simply because Copilot
+suggests them. The .NET path can skip this Python setup.
 
-## 3. Plan and improve (45 minutes)
+## 3. Choose and complete one path
 
-Ask Copilot to propose a small change before editing:
+Open the exercise table on the [home page](README.md), select one project,
+and follow its **Run**, **Plan and improve**, and **Test** steps. The commands
+in each project assume the terminal is in that project's folder. Read the
+expected output and open the actual files Copilot identifies.
 
-```text
-In this training fork, plan a safe mock response for a question outside the
-Washington driver's-license example. It must say that the prototype cannot
-answer and direct the user to an appropriate official source for verification;
-do not make up eligibility, fees, contacts, quotes or agency decisions.
-Show the affected files and tests. Preserve the WA license response. Use no
-new dependencies or Azure resources. Wait for my review before making changes.
-```
+Ask Copilot to propose a plan before allowing edits. Review the plan, then
+explicitly ask it to implement the small change and focused tests. Check the
+official source yourself where one is provided. If a command fails, share
+the error with Copilot or a coach; do not claim a failed demo or test passed.
 
-Review the plan, then authorize the bounded changes. Treat the upstream New York
-responses as training examples, not Washington facts. Add or update a test for
-the behavior you changed. Ask Copilot to explain each change; reject any
-unsupported claim or invented citation.
+## 4. Review and save your work
 
-## 4. Test, review and save (40 minutes)
+1. Run the tests listed in your chosen project. Read the result; a passing test
+   does not establish safety, accessibility, or policy compliance.
+2. Ask Copilot:
 
-With the same environment and terminal still in `Constituent-Services-Agent`:
+   ```text
+   Review my changes for incorrect Washington claims, invented sources,
+   exposed data, missing tests, and statements that imply the training mock
+   is a real service. Explain any concerns and do not make further edits.
+   ```
 
-```powershell
-.\.venv\Scripts\python.exe -m pip install pytest pytest-asyncio
-.\.venv\Scripts\python.exe -m pytest tests\unit\test_constituent_agent.py -q
-```
+3. In VS Code **Source Control**, review each change and stage only the
+   intended source and test files. Do not stage `.env`, databases, virtual
+   environments, `bin`, or `obj` files. Some upstream .NET build outputs are
+   already tracked and may appear as changes: leave those unstaged. Do not
+   use **Stage All** or `git add .`.
+4. Commit on your branch, push it to **your own fork**, and open a pull
+   request targeting your fork's default branch. The VS Code Source Control
+   view or GitHub website can guide you; ask a coach if authentication blocks
+   you. Do not open a PR to the original repository as part of this lab.
 
-On macOS/Linux substitute `.venv/bin/python` and forward slashes. Review the
-actual output and correct failures; green tests are not compliance approval.
-Ask Copilot for a review of the diff and source claims. A person reviews the
-changes, then commit them to a new branch in **your own fork**, push, and open
-a pull request against that fork's default branch. Use the GitHub UI if the
-CLI is unavailable. Never open a PR against Sean's repository for this exercise.
+## 5. Show and discuss
 
-## 5. Show your outcome (25 minutes)
+Show the starting output, your change, test result, and pull request. Explain
+which source is official, which output is fictional, and one limitation that
+would need review before a real agency pilot. If blocked, show the last
+verified checkpoint instead.
 
-Show the WA example and official source, your reviewed change, test output and
-pull request. Explain the remaining New York material and why mock responses
-are not a deployed agent. If blocked, show the last verified checkpoint instead.
-Discuss privacy, accessibility, human review and maintenance before any pilot.
-
-**Coaches:** Rehearse on a blank lab, including fork policy, Python installation,
-package-feed access and runtime compatibility. The large inherited dependency
-set may exceed the timebox; have an approved alternate path. Azure/Foundry
-integration and deployment are separate stretch work, not the core outcome.
+**Presenter notes:** Rehearse a blank-machine fork, package installation,
+demo, and PR flow before the event; verify account/fork policies and Copilot
+access. Explain that no Azure resources or live model are used in these core
+paths. For the .NET path, apply the runtime exception or redirect to Python.
+Time estimates and support needs have not been tested with a junior developer.

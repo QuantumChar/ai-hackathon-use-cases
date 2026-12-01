@@ -9,14 +9,15 @@ from src.models.enums import ActionType, Agency
 
 
 @pytest.fixture
-async def audit_service():
-    """Create audit service with test database."""
+async def audit_service(monkeypatch):
+    """Create an isolated in-memory database for each test."""
     service = AuditService()
-    # Use in-memory database for tests
     from src.db.database import Database
-    service._db = Database(":memory:")
-    await service._ensure_initialized()
-    return service
+    database = Database(":memory:")
+    await database.connect()
+    monkeypatch.setattr("src.db.database._db", database)
+    yield service
+    await database.close()
 
 
 class TestAuditService:
@@ -28,7 +29,7 @@ class TestAuditService:
         log = await audit_service.log_search(
             user_id="user-001",
             query="remote work policy",
-            agencies=[Agency.DMV, Agency.DOL],
+            agencies=[Agency.DOL, Agency.ESD],
             result_count=10,
             user_email="user@test.com",
             ip_address="192.168.1.1",
@@ -39,7 +40,7 @@ class TestAuditService:
         assert log.action == ActionType.SEARCH
         assert log.query == "remote work policy"
         assert log.result_count == 10
-        assert Agency.DMV in log.agencies
+        assert Agency.DOL in log.agencies
 
     @pytest.mark.asyncio
     async def test_log_view_action(self, audit_service):
@@ -47,7 +48,7 @@ class TestAuditService:
         log = await audit_service.log_view(
             user_id="user-001",
             document_id="doc-001",
-            agency=Agency.DMV,
+            agency=Agency.DOL,
             classification="internal",
         )
 
@@ -77,7 +78,7 @@ class TestAuditService:
         await audit_service.log_search(
             user_id="user-001",
             query="test query",
-            agencies=[Agency.DMV],
+            agencies=[Agency.DOL],
             result_count=5,
         )
 
@@ -93,7 +94,7 @@ class TestAuditService:
         await audit_service.log_view(
             user_id="user-001",
             document_id="doc-001",
-            agency=Agency.DMV,
+            agency=Agency.DOL,
             classification="public",
         )
 
@@ -108,7 +109,7 @@ class TestAuditService:
         await audit_service.log_search(
             user_id="user-001",
             query="test",
-            agencies=[Agency.DMV],
+            agencies=[Agency.DOL],
             result_count=1,
         )
 
@@ -127,7 +128,7 @@ class TestAuditService:
         await audit_service.log_search(
             user_id="user-001",
             query="test",
-            agencies=[Agency.DMV],
+            agencies=[Agency.DOL],
             result_count=1,
         )
 
@@ -145,13 +146,13 @@ class TestAuditService:
         await audit_service.log_search(
             user_id="stats-user",
             query="query1",
-            agencies=[Agency.DMV],
+            agencies=[Agency.DOL],
             result_count=5,
         )
         await audit_service.log_search(
             user_id="stats-user",
             query="query2",
-            agencies=[Agency.DOL],
+            agencies=[Agency.ESD],
             result_count=3,
         )
 

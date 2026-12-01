@@ -1,149 +1,46 @@
-# Inter-Agency Knowledge Hub
+# Knowledge hub: cite Washington sources honestly
 
-Cross-agency document search system with permission-aware results for NY State government. Provides unified search across multiple agency knowledge bases with role-based access control.
+**Goal:** Use Copilot to improve a citation-completeness check. The demo uses
+fictional agency documents, mock identities and permissions, and a public
+Washington Basic Food source. It does not connect to live Entra
+authentication, prove access controls, or establish audit compliance.
 
-## Quick Start
+Complete [shared setup](../WA-STATE-LAB.md), then run from the repository root
+in Windows PowerShell:
 
-### 1. Setup Environment
-
-```bash
-# Create virtual environment
-python -m venv venv
-
-# Activate (Windows)
-venv\Scripts\activate
-
-# Activate (Mac/Linux)
-source venv/bin/activate
-
-# Install dependencies
-pip install -r requirements.txt
+```powershell
+cd .\Inter-Agency-Knowledge-Hub
+..\.venv\Scripts\python.exe demo.py
 ```
 
-### 2. Run Demo (Mock Mode)
+Expected: a cross-agency mock search, fictional permission examples, and a
+Basic Food source. Missing source metadata is shown as not provided. The demo
+creates a local training SQLite database at `data\wa-training-audit.db`; do
+not stage it or use real data.
 
-No Azure services required:
+## Plan and improve
 
-```bash
-python demo.py
+Ask Copilot:
+
+```text
+Trace an IndexedDocument through CitationBuilder and its validate_citation
+method. Plan a small change that reports "Missing version" when a source
+version is not supplied and does not report it for a supplied fictional
+version. Add focused tests for both cases and keep unknown dates and URLs
+explicit rather than inventing them. Explain that a complete citation does
+not prove a source is accurate or a system compliant. Do not edit yet.
 ```
 
-### 3. Run Tests
+Review the plan, then authorize the code and tests. Check the
+[DSHS Basic Food page](https://www.dshs.wa.gov/family-food-and-housing-services/food-assistance/basic-food-benefits);
+the example does not assert an unverified publication date or version.
 
-```bash
-python -m pytest tests/ -v
+## Test and review
+
+```powershell
+..\.venv\Scripts\python.exe -m pytest -o addopts= -q tests\unit
 ```
 
-## Features
-
-- **Unified Search**: Query across 5+ agency knowledge bases
-- **Permission-Aware Results**: Role-based filtering via Entra ID
-- **Citation Tracking**: Source attribution for LOADinG Act compliance
-- **Cross-Agency References**: Link related policies across agencies
-- **Human-in-the-Loop**: Escalation for complex queries
-- **7-Year Audit Logs**: Complete search and access history
-
-## Supported Agencies
-
-| Agency | Domain | Documents |
-|--------|--------|-----------|
-| DMV | Transportation | Licensing, registration |
-| DOL | Labor | Employment, wages |
-| OTDA | Social Services | Benefits, assistance |
-| DOH | Health | Public health, regulations |
-| OGS | General Services | Procurement, facilities |
-
-## Project Structure
-
-```
-Inter-Agency-Knowledge-Hub/
-├── src/
-│   ├── api/             # Flask routes
-│   ├── config/          # Settings
-│   ├── models/          # Search models
-│   ├── services/        # Search, auth services
-│   └── plugins/         # Semantic Kernel plugins
-├── assets/              # Sample documents
-├── data/                # Index data
-├── tests/               # Test suite (38 tests)
-├── demo.py              # Interactive demo
-└── requirements.txt
-```
-
-## Search Architecture
-
-```
-┌─────────────────────────────────────────┐
-│            Search Request               │
-│    (Query + User Context + Filters)     │
-└───────────────────┬─────────────────────┘
-                    │
-         ┌──────────▼──────────┐
-         │   Permission Check   │
-         │   (Entra ID Groups)  │
-         └──────────┬──────────┘
-                    │
-    ┌───────────────┼───────────────┐
-    ▼               ▼               ▼
-┌───────┐     ┌───────┐       ┌───────┐
-│  DMV  │     │  DOL  │  ...  │  DOH  │
-│ Index │     │ Index │       │ Index │
-└───────┘     └───────┘       └───────┘
-```
-
-## Configuration
-
-For Azure services, create a `.env` file based on `.env.example`:
-
-```env
-USE_MOCK_SERVICES=false
-
-# Azure OpenAI (Required)
-AZURE_OPENAI_ENDPOINT=https://your-resource-name.openai.azure.com
-AZURE_OPENAI_KEY=your-api-key
-AZURE_OPENAI_DEPLOYMENT_NAME=gpt-4o
-AZURE_OPENAI_API_VERSION=2024-02-15-preview
-
-# Azure AI Search (Required)
-AZURE_AI_SEARCH_ENDPOINT=https://your-search.search.windows.net
-AZURE_AI_SEARCH_KEY=your-key
-
-# Entra ID Authentication (Required for production)
-AZURE_TENANT_ID=your-tenant-id
-AZURE_CLIENT_ID=your-client-id
-AZURE_CLIENT_SECRET=your-client-secret
-```
-
-**Where to find these values:**
-1. **Azure OpenAI**: Azure Portal → Your OpenAI resource → Keys and Endpoint
-2. **AI Search**: Azure Portal → Your Search resource → Keys
-3. **Entra ID**: Azure Portal → App registrations → Your app → Overview
-4. **Deployment Name**: Azure AI Studio → Deployments (e.g., `gpt-4o`)
-
-## Search Modes
-
-| Mode | Description | Best For |
-|------|-------------|----------|
-| Semantic | Vector similarity search | Natural language queries |
-| Keyword | Traditional text matching | Exact phrases |
-| Hybrid | Combined semantic + keyword | General use |
-
-## Compliance Features
-
-- **LOADinG Act**: Citation tracking for all AI responses
-- **RAISE Act**: Transparent AI assistance disclosure
-- **Audit Trail**: Complete 7-year query and access logs
-- **Data Privacy**: PII masking in search results
-
-## Tech Stack
-
-- **Azure AI Search**: Vector and hybrid search
-- **Foundry IQ**: Intelligent retrieval
-- **Entra ID**: Authentication and authorization
-- **Semantic Kernel**: AI orchestration
-- **Flask**: Web API framework
-- **Pydantic**: Data models
-
-## Hackathon Team
-
-NY State AI Hackathon - January 2026
+The `-o addopts=` option disables upstream coverage defaults for the minimal
+training environment. Review the new missing-version tests and return to
+[shared review and save](../WA-STATE-LAB.md#4-review-and-save-your-work).

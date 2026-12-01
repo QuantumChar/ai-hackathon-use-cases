@@ -48,7 +48,7 @@ def main():
         print("🎉 ALL PLUGIN TESTS PASSED!")
         print("\n✅ Ready for hackathon use:")
         print("   - DocumentRetrievalPlugin: Search city services")
-        print("   - SchedulingPlugin: Check appointments and scheduling info")
+        print("   - SchedulingPlugin: Fictional scheduling examples only")
         print("   - Both plugins use updated Semantic Kernel 1.37.0 API")
         print("   - Pydantic v2 compatibility confirmed")
         print("\n🔧 To run the full assistant:")

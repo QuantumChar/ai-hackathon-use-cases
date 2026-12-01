@@ -1,3 +1,7 @@
+> **Historical upstream copy:** The material below retains New York examples
+> and unverified production/compliance claims. It is not the current
+> Washington exercise. Start with the [Washington exercise index](../README.md).
+
 # 🏛️ NY State AI Hackathon - AI Accelerators Repository v2.0
 
 [![Version](https://img.shields.io/badge/Version-2.0-blue.svg)](./RELEASE_NOTES.md)

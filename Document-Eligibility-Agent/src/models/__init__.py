@@ -79,7 +79,7 @@ class PIIType(str, Enum):
     EMAIL = "email"
 
 
-# Audit Log Actions (LOADinG Act compliance)
+# Illustrative audit log actions
 class LogAction(str, Enum):
     """Actions logged for audit trail."""
     UPLOADED = "uploaded"

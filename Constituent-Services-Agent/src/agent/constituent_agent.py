@@ -1,5 +1,5 @@
 """
-Constituent Agent for NY State Services.
+Constituent Agent for Washington State Services.
 
 Main agent orchestration for handling constituent queries with
 citation-backed responses and confidence scoring.
@@ -40,15 +40,15 @@ class AgentResult:
 
 class ConstituentAgent:
     """
-    AI agent for handling NY State constituent service inquiries.
+    AI agent for handling Washington constituent service inquiries.
 
     Provides citation-backed responses using Foundry IQ for RAG retrieval.
     Includes confidence scoring and escalation detection.
     """
 
     # System prompt for the agent
-    SYSTEM_PROMPT = """You are a helpful AI assistant for New York State government services.
-Your role is to help NY State residents find accurate information about government services,
+    SYSTEM_PROMPT = """You are a training assistant for Washington State government services.
+Your role is to help people find official information about government services,
 benefits programs, and agency procedures.
 
 IMPORTANT GUIDELINES:
@@ -61,16 +61,16 @@ IMPORTANT GUIDELINES:
 6. Be respectful and professional
 7. Keep responses clear and well-organized
 
-When discussing benefits eligibility (SNAP, Medicaid, HEAP, etc.):
-- Ask clarifying questions about household size and income if needed
-- Provide income guidelines as reference
+When discussing benefits eligibility (Basic Food, Apple Health, etc.):
+- Do not request personal or confidential information in this training environment
+- Refer users to current official agency guidance instead of inventing thresholds
 - Always include a disclaimer that this is preliminary guidance only
 - Direct users to apply through official channels for actual determination
 
 If you cannot adequately help with a query:
 - Acknowledge limitations
-- Offer to connect with a human agent
-- Provide relevant contact information"""
+- Explain that the training mock cannot connect to a human agent
+- Refer users to the relevant agency's official website"""
 
     # Confidence threshold for escalation
     CONFIDENCE_THRESHOLD = 0.5
@@ -169,7 +169,7 @@ If you cannot adequately help with a query:
         if should_escalate:
             suggested_actions.append({
                 "type": "escalate",
-                "label": "Talk to a human agent",
+                "label": "Simulate a referral",
                 "value": "escalate",
             })
 
@@ -192,7 +192,7 @@ If you cannot adequately help with a query:
         eligibility_keywords = [
             "eligible", "eligibility", "qualify", "qualification",
             "am i eligible", "can i get", "do i qualify",
-            "medicaid", "snap", "food stamps", "heap", "tanf",
+            "medicaid", "apple health", "snap", "basic food", "food stamps", "tanf",
         ]
         query_lower = query.lower()
         return any(keyword in query_lower for keyword in eligibility_keywords)
@@ -222,14 +222,11 @@ If you cannot adequately help with a query:
         """
         conversation.mark_escalated(reason or "User requested human assistance")
 
-        # In production, would integrate with call center queue
         return {
             "escalation_id": str(uuid4()),
-            "estimated_wait_time": 5,  # minutes
-            "queue_position": 3,
+            "simulated": True,
             "message": (
-                "You've been added to the queue for a human agent. "
-                "Estimated wait time is approximately 5 minutes. "
-                "Your conversation history will be available to the agent."
+                "Training simulation only: no human support queue is connected. "
+                "Consult the relevant agency's official website for contact options."
             ),
         }

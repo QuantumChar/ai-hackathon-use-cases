@@ -15,7 +15,7 @@ from src.models import Agency, DocumentType, IndexingStatus, KnowledgeSource
 logger = logging.getLogger(__name__)
 
 # Path to sample data directory
-SAMPLE_DATA_DIR = Path(__file__).parent.parent.parent / "sample_data" / "nys_agencies"
+SAMPLE_DATA_DIR = Path(__file__).parent.parent.parent / "sample_data" / "wa_agencies"
 
 
 class KnowledgeService:
@@ -64,7 +64,7 @@ class KnowledgeService:
                 title=doc.get("title", "Untitled"),
                 content=doc.get("content", ""),
                 summary=doc.get("summary"),
-                url=doc.get("url", f"https://{agency_code.lower()}.ny.gov"),
+                url=doc["url"],
                 document_type=DocumentType(doc.get("type", "webpage")),
                 indexing_status=IndexingStatus.INDEXED,
                 chunk_count=len(doc.get("content", "")) // 500 + 1,
@@ -165,42 +165,5 @@ class KnowledgeService:
         """
         self._ensure_loaded()
 
-        # For MVP, return mock locations
-        locations = []
-
-        if agency == Agency.DMV or agency is None:
-            locations.extend([
-                {
-                    "agency": "DMV",
-                    "name": "Albany DMV",
-                    "address": "260 S Pearl St, Albany, NY 12202",
-                    "hours": "Mon-Fri 8:30 AM - 4:00 PM",
-                    "phone": "(518) 486-9786",
-                    "accessibility": True,
-                    "services": ["License Renewal", "Registration", "ID Cards"],
-                },
-                {
-                    "agency": "DMV",
-                    "name": "Troy DMV",
-                    "address": "125 Adams St, Troy, NY 12180",
-                    "hours": "Mon-Fri 9:00 AM - 4:00 PM",
-                    "phone": "(518) 270-5340",
-                    "accessibility": True,
-                    "services": ["License Renewal", "Registration"],
-                },
-            ])
-
-        if agency == Agency.OTDA or agency is None:
-            locations.extend([
-                {
-                    "agency": "OTDA",
-                    "name": "Albany County DSS",
-                    "address": "162 Washington Ave, Albany, NY 12210",
-                    "hours": "Mon-Fri 8:00 AM - 5:00 PM",
-                    "phone": "(518) 447-7300",
-                    "accessibility": True,
-                    "services": ["SNAP", "Medicaid", "TANF"],
-                },
-            ])
-
-        return locations
+        # This offline sample has no verified office-location dataset.
+        return []

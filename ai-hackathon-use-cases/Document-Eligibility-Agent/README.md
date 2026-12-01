@@ -1,10 +1,12 @@
+> **Historical upstream copy:** New York content and claims below are not
+> current Washington lab guidance. See the [Washington exercises](../../README.md).
+
 # 📧 Document Eligibility Processing Agent
 
 [![Tests](https://img.shields.io/badge/tests-74%2F74%20passing-brightgreen.svg)](./tests/)
 [![Python](https://img.shields.io/badge/python-3.8%2B-blue.svg)](https://python.org)
 [![Semantic Kernel](https://img.shields.io/badge/semantic--kernel-1.37.0-orange.svg)](https://github.com/microsoft/semantic-kernel)
 [![Version](https://img.shields.io/badge/version-2.0-blue.svg)](./README.md)
-[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 > **🎯 Hackathon Ready!** Complete AI document processing system with 74 passing tests. Ready t4. **Test with Samples**: Use `assets/` for sample documents and configurations
 5. **Build Extensions**: Start with beginner hackathon ideas and expand
@@ -644,7 +646,7 @@ print(result)
 ## 🏁 Next Steps
 
 1. **Review Architecture**: Check [execution_script.md](./execution_script.md) for implementation details
-2. **Follow Guide**: Use [step_by_step.md](./step_by_step.md) for detailed setup
+2. **Current guide**: Use the [Washington exercise](../../Document-Eligibility-Agent/README.md) for training setup
 3. **Explore Code**: Examine `src/` directory for implementation examples
 4. **Test with Samples**: Use `assets/` for sample documents and configurations
 5. **Build Extensions**: Start with beginner hackathon ideas and expand

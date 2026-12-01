@@ -1,9 +1,11 @@
+> **Historical upstream copy:** New York content and claims below are not
+> current Washington lab guidance. See the [Washington exercises](../../README.md).
+
 # 🚨 Emergency Response Planning Agent
 
 [![Tests](https://img.shields.io/badge/tests-83%20passed-green)](./tests/)
 [![Python](https://img.shields.io/badge/python-3.8%2B-blue)](https://www.python.org/)
 [![Semantic Kernel](https://img.shields.io/badge/semantic--kernel-1.37.0-orange)](https://github.com/microsoft/semantic-kernel)
-[![License](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
 
 > **🎯 Hackathon Ready!** This is a complete, working AI emergency response system that you can run, test, and extend during the hackathon.
 
@@ -463,7 +465,7 @@ python src/examples/run_hurricane_scenario.py
 - **[Quick Start Guide](./execution_script.md)** - Get up and running quickly
 - **[Step-by-Step Tutorial](./step_by_step.md)** - Detailed implementation guide  
 - **[Release Notes](./RELEASE_NOTES.md)** - Version history and changes
-- **[Assets Documentation](./assets/README.md)** - Sample data and templates
+- **[Washington exercise](../../Emergency-Response-Agent/README.md)** - Current training guidance
 
 ## 🤝 Contributing
 

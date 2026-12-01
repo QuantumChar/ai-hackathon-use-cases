@@ -1,3 +1,6 @@
+> **Historical upstream copy:** New York content and claims below are not
+> current Washington lab guidance. See the [Washington exercises](../../README.md).
+
 # 🤖 AI-Powered Virtual Citizen Assistant
 
 > **🎯 Hackathon Ready!** A complete RAG-powered citizen service chatbot that you can run, test, and extend during the hackathon.

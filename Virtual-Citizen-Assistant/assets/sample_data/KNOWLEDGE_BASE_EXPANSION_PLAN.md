@@ -1,3 +1,6 @@
+> **Historical upstream plan:** The New York material below is not the
+> current Washington dataset. See the [current data guide](README.md).
+
 # Virtual Citizen Assistant - Extended Knowledge Base
 
 This directory contains the expanded NYC services knowledge base with 500+ entries covering comprehensive city services, departments, and citizen resources.

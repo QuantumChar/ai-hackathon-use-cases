@@ -43,7 +43,7 @@ class TestConstituentAgent:
     @pytest.mark.asyncio
     async def test_process_query_includes_citations(self, agent):
         """Test that responses include citations."""
-        result = await agent.process_query("How do I renew my DMV license?")
+        result = await agent.process_query("How do I renew my driver license?")
 
         assert isinstance(result.citations, list)
         assert len(result.citations) > 0
@@ -114,7 +114,7 @@ class TestConstituentAgent:
 
     def test_is_eligibility_query_negative(self, agent):
         """Test eligibility query detection - negative cases."""
-        assert agent._is_eligibility_query("Office hours for DMV") is False
+        assert agent._is_eligibility_query("Office hours for DOL") is False
         assert agent._is_eligibility_query("How do I renew my license?") is False
 
     def test_is_uuid_valid(self, agent):
@@ -139,9 +139,10 @@ class TestConstituentAgent:
         )
 
         assert "escalation_id" in result
-        assert "estimated_wait_time" in result
-        assert "queue_position" in result
-        assert "message" in result
+        assert result["simulated"] is True
+        assert "no human support queue" in result["message"].lower()
+        assert "estimated_wait_time" not in result
+        assert "queue_position" not in result
 
 
 class TestMockFoundryIQKnowledgeBase:
@@ -164,10 +165,10 @@ class TestMockFoundryIQKnowledgeBase:
 
     @pytest.mark.asyncio
     async def test_query_dmv(self, mock_kb):
-        """Test DMV query response."""
-        response = await mock_kb.query("How do I renew my driver license at DMV?")
+        """Test Washington driver license query response."""
+        response = await mock_kb.query("How do I renew my driver license?")
 
-        assert "renew" in response.answer.lower() or "dmv" in response.answer.lower()
+        assert "renew" in response.answer.lower()
         assert response.confidence > 0.5
 
     @pytest.mark.asyncio
@@ -179,6 +180,21 @@ class TestMockFoundryIQKnowledgeBase:
             "https://dol.wa.gov/driver-licenses-and-permits/"
             "renew-or-replace-driver-license/renew-driver-license"
         )
+
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize(
+        ("question", "expected_domain"),
+        [
+            ("How do I apply for Basic Food?", "dshs.wa.gov"),
+            ("How do I apply for unemployment?", "esd.wa.gov"),
+            ("How do I apply for Apple Health?", "hca.wa.gov"),
+        ],
+    )
+    async def test_washington_program_citations(self, mock_kb, question, expected_domain):
+        response = await mock_kb.query(question)
+        assert "Washington" in response.answer
+        assert expected_domain in response.citations[0].url
+        assert all(".ny.gov" not in citation.url for citation in response.citations)
 
     @pytest.mark.asyncio
     async def test_query_unemployment(self, mock_kb):

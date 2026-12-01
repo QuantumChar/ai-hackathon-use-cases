@@ -1,3 +1,6 @@
+> **Historical upstream copy:** New York content and claims below are not
+> current Washington lab guidance. See the [Washington exercises](../../README.md).
+
 # Inter-Agency Knowledge Hub
 
 Cross-agency document search with permission-aware responses using Foundry IQ.

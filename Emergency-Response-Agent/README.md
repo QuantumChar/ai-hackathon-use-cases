@@ -1,132 +1,47 @@
-# Emergency Response Agent
+# Emergency planning: fictional Washington simulation
 
-Multi-agent AI system for emergency response planning and coordination. Generates coordinated response plans across multiple NY State agencies using weather data integration and resource management.
+**Goal:** Use Copilot to add a clearly labeled fictional scenario to a local
+training demo. All places, agencies, weather, routes, resource counts, and
+recommendations are illustrative. **Never use this prototype for an actual
+emergency.** The [Washington Emergency Management alerts page](https://mil.wa.gov/alerts)
+is an official starting point; follow official instructions for real events.
 
-## Quick Start
+Complete [shared setup](../WA-STATE-LAB.md), then run from the repository root
+in Windows PowerShell:
 
-### 1. Setup Environment
-
-```bash
-# Create virtual environment
-python -m venv venv
-
-# Activate (Windows)
-venv\Scripts\activate
-
-# Activate (Mac/Linux)
-source venv/bin/activate
-
-# Install dependencies
-pip install -r requirements.txt
+```powershell
+cd .\Emergency-Response-Agent
+..\.venv\Scripts\python.exe demo.py
 ```
 
-### 2. Run Demo (Mock Mode)
+Expected: a fictional earthquake scenario, simulated weather and routes, and
+a training-only notice. Numbers change because mock values are generated.
+The mock is not a live forecast; the live forecast integration is not
+implemented.
 
-No Azure services required:
+## Plan and improve
 
-```bash
-python demo.py
+Ask Copilot:
+
+```text
+Trace the fictional scenario in demo.py to EmergencyResponseCoordinator and
+EmergencyResponsePlan. Plan a second fictional flood scenario that prints
+only its type and the plan's training_notice, without naming a real place
+or presenting emergency directions. Propose a focused test that a flood plan
+retains its training notice. Preserve existing behavior; do not add cloud
+resources, real incident data, or claims of operational readiness. Do not
+edit yet.
 ```
 
-### 3. Run Tests
+Review the plan and authorize the edits and test. Run the demo again. It
+should identify the added scenario as fictional and show the warning
+`Fictional simulation only. Do not use for emergency response.`
 
-```bash
-python -m pytest tests/ -v
+## Test and review
+
+```powershell
+..\.venv\Scripts\python.exe -m pytest -q tests
 ```
 
-## Features
-
-- **Emergency Scenario Simulation**: Hurricane, fire, flood, winter storm, public health, earthquake
-- **Multi-Agent Orchestration**: Coordinated planning across specialized AI agents
-- **Real-time Weather Integration**: NWS API for weather threat assessment
-- **Resource Coordination**: Track and allocate resources across agencies
-- **Evacuation Planning**: Route optimization with bottleneck analysis
-- **Historical Analysis**: Learn from past incident responses
-
-## Emergency Types Supported
-
-| Type | Lead Agency | Key Resources |
-|------|-------------|---------------|
-| Hurricane | OEM | Evacuation, shelters |
-| Fire | FDNY | Firefighters, equipment |
-| Flooding | OEM | Pumps, rescue boats |
-| Winter Storm | DOT | Plows, salt trucks |
-| Public Health | DOH | Healthcare workers, vaccines |
-| Earthquake | OEM | Search & rescue teams |
-| Infrastructure | Utilities | Emergency generators |
-
-## Project Structure
-
-```
-Emergency-Response-Agent/
-├── src/
-│   ├── agents/          # Specialized AI agents
-│   ├── api/             # Flask routes
-│   ├── config/          # Settings
-│   ├── models/          # Emergency models
-│   ├── orchestration/   # Multi-agent coordinator
-│   └── services/        # Weather, traffic APIs
-├── assets/              # Static resources
-├── static/              # Web interface
-├── tests/               # Test suite (62 tests)
-├── demo.py              # Interactive demo
-└── requirements.txt
-```
-
-## Multi-Agent Architecture
-
-```
-┌─────────────────────────────────────────┐
-│           Orchestration Agent           │
-│    (Coordinates all response agents)    │
-└─────────────────────────────────────────┘
-         │           │           │
-         ▼           ▼           ▼
-    ┌─────────┐ ┌─────────┐ ┌─────────┐
-    │ Weather │ │Resource │ │Logistics│
-    │  Agent  │ │  Agent  │ │  Agent  │
-    └─────────┘ └─────────┘ └─────────┘
-```
-
-## Configuration
-
-For Azure services, create a `.env` file based on `.env.example`:
-
-```env
-USE_MOCK_SERVICES=false
-
-# Azure OpenAI (Required)
-AZURE_OPENAI_ENDPOINT=https://your-resource-name.openai.azure.com
-AZURE_OPENAI_KEY=your-api-key
-AZURE_OPENAI_DEPLOYMENT_NAME=gpt-4o
-AZURE_OPENAI_API_VERSION=2024-02-15-preview
-
-# Weather API (Optional - has free tier)
-NWS_API_ENDPOINT=https://api.weather.gov
-```
-
-**Where to find these values:**
-1. Go to [Azure Portal](https://portal.azure.com) → Your Azure OpenAI resource
-2. **Keys and Endpoint** → Copy Endpoint and Key
-3. **Model deployments** → Note your deployment name (e.g., `gpt-4o`)
-
-## Coordinated Agencies
-
-- **OEM**: Office of Emergency Management
-- **FDNY**: Fire Department
-- **NYPD**: Police Department
-- **DOT**: Department of Transportation
-- **MTA**: Metropolitan Transit Authority
-- **DOH**: Department of Health
-
-## Tech Stack
-
-- **Semantic Kernel**: Multi-agent orchestration
-- **Azure OpenAI**: Planning and analysis
-- **NWS API**: Weather data integration
-- **Flask**: Web API framework
-- **Pydantic**: Data models
-
-## Hackathon Team
-
-NY State AI Hackathon - January 2026
+Review the new test, the fictional inputs, and the warning. Return to
+[shared review and save](../WA-STATE-LAB.md#4-review-and-save-your-work).

@@ -23,7 +23,7 @@ public class ChatService : IChatService
     private static readonly ConcurrentDictionary<string, ChatSession> Sessions = new();
 
     private const string SystemPrompt = """
-        You are a helpful NYC Virtual Citizen Assistant. Your role is to help citizens find information about NYC government services.
+        You are a Washington public-service training assistant, not an official agency service.
 
         Guidelines:
         - Always be helpful, accurate, and respectful
@@ -31,7 +31,8 @@ public class ChatService : IChatService
         - If you're not sure about something, say so
         - Cite your sources when providing information
         - Keep responses concise but complete
-        - If a question is outside NYC government services, politely redirect
+        - Do not ask for personal information or make eligibility decisions
+        - If a question is outside the available sources, say you do not know
 
         When answering questions:
         1. Search for relevant documents using the provided context
@@ -161,11 +162,11 @@ public class ChatService : IChatService
 
         if (results.Count == 0)
         {
-            return "I couldn't find specific information about that in my knowledge base. Could you please rephrase your question or ask about a specific NYC government service?";
+            return "Training mock: I couldn't find information about that. Check the relevant Washington agency's official website.";
         }
 
         var topResult = results.First();
-        var response = $"Based on the information I found about \"{topResult.Document.Title}\":\n\n";
+        var response = $"Training mock - verify current information at the official source.\n\nBased on \"{topResult.Document.Title}\":\n\n";
         response += topResult.Document.Content;
 
         if (!string.IsNullOrEmpty(topResult.Document.Url))

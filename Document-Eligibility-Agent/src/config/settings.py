@@ -56,7 +56,7 @@ class Settings(BaseSettings):
         default=None, description="Microsoft Graph tenant ID"
     )
     intake_mailbox: str = Field(
-        default="intake@agency.ny.gov", description="Email intake mailbox address"
+        default="intake@example.org", description="Fictional training inbox address"
     )
 
     # Redis
@@ -81,7 +81,7 @@ class Settings(BaseSettings):
         default=50, description="Maximum file size in MB"
     )
     document_retention_years: int = Field(
-        default=7, description="Document retention period in years"
+        default=7, description="Illustrative unused value, not a retention policy"
     )
 
     # Logging

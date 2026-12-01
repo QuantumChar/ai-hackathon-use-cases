@@ -4,23 +4,25 @@ from enum import Enum
 
 
 class Agency(str, Enum):
-    """New York State agencies in the knowledge hub."""
+    """Washington agencies represented in the training data."""
 
-    DMV = "dmv"  # Department of Motor Vehicles
-    DOL = "dol"  # Department of Labor
-    OTDA = "otda"  # Office of Temporary and Disability Assistance
+    DOL = "dol"  # Department of Licensing
+    ESD = "esd"  # Employment Security Department
+    DSHS = "dshs"  # Department of Social and Health Services
+    HCA = "hca"  # Health Care Authority
     DOH = "doh"  # Department of Health
-    OGS = "ogs"  # Office of General Services
+    DES = "des"  # Department of Enterprise Services
 
     @property
     def full_name(self) -> str:
         """Get the full agency name."""
         names = {
-            "dmv": "Department of Motor Vehicles",
-            "dol": "Department of Labor",
-            "otda": "Office of Temporary and Disability Assistance",
-            "doh": "Department of Health",
-            "ogs": "Office of General Services",
+            "dol": "Washington Department of Licensing",
+            "esd": "Washington Employment Security Department",
+            "dshs": "Washington Department of Social and Health Services",
+            "hca": "Washington Health Care Authority",
+            "doh": "Washington Department of Health",
+            "des": "Washington Department of Enterprise Services",
         }
         return names[self.value]
 

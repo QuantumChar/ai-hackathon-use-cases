@@ -25,13 +25,14 @@ class ConversationStatus(str, Enum):
 
 
 class Agency(str, Enum):
-    """NY State agency codes."""
+    """Washington State agency codes."""
 
-    DMV = "DMV"
     DOL = "DOL"
-    OTDA = "OTDA"
+    ESD = "ESD"
+    DSHS = "DSHS"
+    HCA = "HCA"
     DOH = "DOH"
-    OGS = "OGS"
+    DES = "DES"
 
 
 class SupportedLanguage(str, Enum):

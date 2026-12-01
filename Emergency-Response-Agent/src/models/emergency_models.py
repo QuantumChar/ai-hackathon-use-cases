@@ -66,9 +66,10 @@ class TimelineMilestone:
 
 
 class EmergencyResponsePlan(BaseModel):
-    """Comprehensive emergency response plan."""
+    """Fictional training output, not an operational response plan."""
 
     id: str = Field(default_factory=lambda: str(uuid4()))
+    training_notice: str = "Fictional simulation only. Do not use for emergency response."
     scenario_id: str
     lead_agency: str
     supporting_agencies: list[str]

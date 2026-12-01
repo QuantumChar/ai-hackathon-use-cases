@@ -10,13 +10,13 @@ from .enums import Agency, DocumentClassification
 
 
 class DocumentCitation(BaseModel):
-    """Citation metadata for LOADinG Act compliance."""
+    """Citation metadata for a training example, not proof of compliance."""
 
     document_id: str = Field(..., description="Unique document identifier")
     title: str = Field(..., description="Document title")
     agency: Agency = Field(..., description="Source agency")
-    publication_date: datetime = Field(..., description="Original publication date")
-    version: str = Field(default="1.0", description="Document version")
+    publication_date: Optional[datetime] = Field(default=None, description="Original publication date, if known")
+    version: Optional[str] = Field(default=None, description="Document version, if known")
     direct_url: str = Field(..., description="Direct link to original document")
     citation_format: str = Field(
         default="",
@@ -26,11 +26,17 @@ class DocumentCitation(BaseModel):
     def model_post_init(self, __context) -> None:
         """Generate citation format after initialization."""
         if not self.citation_format:
+            published = (
+                f"Published {self.publication_date.strftime('%B %d, %Y')}."
+                if self.publication_date else "Publication date not provided."
+            )
+            source = self.direct_url or "Source URL not provided"
+            version = f"Version {self.version}." if self.version else "Version not provided."
             self.citation_format = (
                 f"{self.agency.full_name}. \"{self.title}.\" "
-                f"Version {self.version}. "
-                f"Published {self.publication_date.strftime('%B %d, %Y')}. "
-                f"Retrieved from {self.direct_url}"
+                f"{version} "
+                f"{published} "
+                f"Retrieved from {source}"
             )
 
 
@@ -54,15 +60,15 @@ class IndexedDocument(BaseModel):
         default_factory=list,
         description="Document keywords for search",
     )
-    publication_date: datetime = Field(
-        default_factory=datetime.now,
-        description="Document publication date",
+    publication_date: Optional[datetime] = Field(
+        default=None,
+        description="Document publication date, if known",
     )
     last_updated: datetime = Field(
         default_factory=datetime.now,
         description="Last update timestamp",
     )
-    version: str = Field(default="1.0", description="Document version")
+    version: Optional[str] = Field(default=None, description="Document version, if known")
     document_type: str = Field(default="policy", description="Type of document")
     source_url: str = Field(default="", description="Original document URL")
     embedding_vector: Optional[list[float]] = Field(
@@ -79,7 +85,7 @@ class IndexedDocument(BaseModel):
             agency=self.agency,
             publication_date=self.publication_date,
             version=self.version,
-            direct_url=self.source_url or f"/api/v1/documents/{self.id}",
+            direct_url=self.source_url,
         )
 
     def to_search_document(self) -> dict:
@@ -93,7 +99,7 @@ class IndexedDocument(BaseModel):
             "classification": self.classification.value,
             "allowed_groups": self.allowed_groups,
             "keywords": self.keywords,
-            "publication_date": self.publication_date.isoformat(),
+            "publication_date": self.publication_date.isoformat() if self.publication_date else None,
             "last_updated": self.last_updated.isoformat(),
             "version": self.version,
             "document_type": self.document_type,

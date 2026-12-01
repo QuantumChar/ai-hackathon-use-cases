@@ -6,16 +6,16 @@
       "query": "remote work policy",
       "expected_results": {
         "min_count": 2,
-        "agencies": ["dmv", "dol", "doh"]
+        "agencies": ["dol", "esd", "doh"]
       }
     },
     {
       "id": "query-002",
-      "description": "Eligibility requirements search",
-      "query": "eligibility requirements for benefits",
+      "description": "Basic Food information search",
+      "query": "Basic Food benefits",
       "expected_results": {
         "min_count": 1,
-        "agencies": ["otda"]
+        "agencies": ["dshs"]
       }
     },
     {
@@ -24,17 +24,17 @@
       "query": "procurement bidding procedures",
       "expected_results": {
         "min_count": 1,
-        "agencies": ["ogs"]
+        "agencies": ["des"]
       }
     },
     {
       "id": "query-004",
       "description": "Agency-specific search",
       "query": "driver license renewal",
-      "agencies": ["dmv"],
+      "agencies": ["dol"],
       "expected_results": {
         "min_count": 1,
-        "agencies": ["dmv"]
+        "agencies": ["dol"]
       }
     },
     {
@@ -47,7 +47,7 @@
       "id": "query-006",
       "description": "Multi-agency query",
       "query": "workplace safety guidelines",
-      "agencies": ["dol", "doh", "ogs", "dmv"],
+      "agencies": ["esd", "doh", "des", "dol"],
       "expected_review_flag": true
     },
     {
@@ -64,28 +64,28 @@
       "id": "perm-001",
       "description": "Admin can see all documents",
       "token": "admin-token",
-      "document_id": "dmv-002",
+      "document_id": "dol-002",
       "expected_access": true
     },
     {
       "id": "perm-002",
-      "description": "DMV staff cannot see confidential docs",
-      "token": "dmv-staff-token",
-      "document_id": "dmv-002",
+      "description": "Fictional DOL staff cannot see confidential docs",
+      "token": "dol-staff-token",
+      "document_id": "dol-002",
       "expected_access": false
     },
     {
       "id": "perm-003",
       "description": "Public user can see public docs",
       "token": "public-token",
-      "document_id": "dol-001",
+      "document_id": "esd-001",
       "expected_access": true
     },
     {
       "id": "perm-004",
-      "description": "DMV staff cannot see DOL internal docs",
-      "token": "dmv-staff-token",
-      "document_id": "dol-002",
+      "description": "Fictional DOL staff cannot see restricted ESD docs",
+      "token": "dol-staff-token",
+      "document_id": "esd-002",
       "expected_access": false
     }
   ]

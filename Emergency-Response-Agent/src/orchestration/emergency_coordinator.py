@@ -32,70 +32,70 @@ class EmergencyResponseCoordinator:
 
     # Agency mappings by emergency type
     LEAD_AGENCIES = {
-        EmergencyType.HURRICANE: "Office of Emergency Management",
-        EmergencyType.FIRE: "Fire Department (FDNY)",
-        EmergencyType.FLOOD: "Office of Emergency Management",
-        EmergencyType.EARTHQUAKE: "Office of Emergency Management",
-        EmergencyType.CHEMICAL_SPILL: "Fire Department (FDNY) - HazMat",
-        EmergencyType.PUBLIC_HEALTH: "Department of Health",
-        EmergencyType.TERRORISM: "Police Department (NYPD)",
-        EmergencyType.INFRASTRUCTURE_FAILURE: "Office of Emergency Management",
+        EmergencyType.HURRICANE: "Office of Emergency Management (fictional)",
+        EmergencyType.FIRE: "Fire Department (fictional)",
+        EmergencyType.FLOOD: "Office of Emergency Management (fictional)",
+        EmergencyType.EARTHQUAKE: "Office of Emergency Management (fictional)",
+        EmergencyType.CHEMICAL_SPILL: "Fire Department HazMat (fictional)",
+        EmergencyType.PUBLIC_HEALTH: "Department of Health (fictional)",
+        EmergencyType.TERRORISM: "Police Department (fictional)",
+        EmergencyType.INFRASTRUCTURE_FAILURE: "Office of Emergency Management (fictional)",
     }
 
     SUPPORTING_AGENCIES = {
         EmergencyType.HURRICANE: [
-            "Fire Department (FDNY)",
-            "Police Department (NYPD)",
-            "Department of Transportation",
-            "Department of Buildings",
-            "American Red Cross",
-            "National Guard",
+            "Fire Department (fictional)",
+            "Police Department (fictional)",
+            "Transportation Team (fictional)",
+            "Building Safety Team (fictional)",
+            "Volunteer Relief Team (fictional)",
+            "Emergency Support Unit (fictional)",
         ],
         EmergencyType.FIRE: [
-            "Police Department (NYPD)",
-            "Emergency Medical Services",
-            "Department of Buildings",
-            "American Red Cross",
+            "Police Department (fictional)",
+            "Emergency Medical Services (fictional)",
+            "Building Safety Team (fictional)",
+            "Volunteer Relief Team (fictional)",
         ],
         EmergencyType.FLOOD: [
-            "Fire Department (FDNY)",
-            "Police Department (NYPD)",
-            "Department of Environmental Protection",
-            "Department of Transportation",
-            "American Red Cross",
+            "Fire Department (fictional)",
+            "Police Department (fictional)",
+            "Environmental Response Team (fictional)",
+            "Transportation Team (fictional)",
+            "Volunteer Relief Team (fictional)",
         ],
         EmergencyType.EARTHQUAKE: [
-            "Fire Department (FDNY)",
-            "Police Department (NYPD)",
-            "Department of Buildings",
-            "Utilities (Con Edison)",
-            "American Red Cross",
-            "National Guard",
+            "Fire Department (fictional)",
+            "Police Department (fictional)",
+            "Building Safety Team (fictional)",
+            "Training Utility (fictional)",
+            "Volunteer Relief Team (fictional)",
+            "Emergency Support Unit (fictional)",
         ],
         EmergencyType.CHEMICAL_SPILL: [
-            "Police Department (NYPD)",
-            "Department of Environmental Protection",
-            "Department of Health",
-            "Emergency Medical Services",
+            "Police Department (fictional)",
+            "Environmental Response Team (fictional)",
+            "Department of Health (fictional)",
+            "Emergency Medical Services (fictional)",
         ],
         EmergencyType.PUBLIC_HEALTH: [
-            "Emergency Medical Services",
-            "Office of Emergency Management",
-            "Hospitals Network",
-            "Department of Education",
+            "Emergency Medical Services (fictional)",
+            "Office of Emergency Management (fictional)",
+            "Hospital Network (fictional)",
+            "Education Team (fictional)",
         ],
         EmergencyType.TERRORISM: [
-            "Fire Department (FDNY)",
-            "FBI",
-            "Office of Emergency Management",
-            "Emergency Medical Services",
-            "National Guard",
+            "Fire Department (fictional)",
+            "Investigation Team (fictional)",
+            "Office of Emergency Management (fictional)",
+            "Emergency Medical Services (fictional)",
+            "Emergency Support Unit (fictional)",
         ],
         EmergencyType.INFRASTRUCTURE_FAILURE: [
-            "Utilities (Con Edison)",
-            "Department of Transportation",
-            "Police Department (NYPD)",
-            "Fire Department (FDNY)",
+            "Training Utility (fictional)",
+            "Transportation Team (fictional)",
+            "Police Department (fictional)",
+            "Fire Department (fictional)",
         ],
     }
 
@@ -313,13 +313,13 @@ class EmergencyResponseCoordinator:
                 "type": "Medical Personnel",
                 "quantity": int(personnel * 0.2),
                 "unit": "personnel",
-                "agency": "Emergency Medical Services",
+                "agency": "Emergency Medical Services (fictional)",
             },
             {
                 "type": "Support Staff",
                 "quantity": int(personnel * 0.4),
                 "unit": "personnel",
-                "agency": "Multiple Agencies",
+                "agency": "Multiple Agencies (fictional)",
             },
             {
                 "type": "Emergency Vehicles",
@@ -331,13 +331,13 @@ class EmergencyResponseCoordinator:
                 "type": "Transport Vehicles",
                 "quantity": int(vehicles * 0.3),
                 "unit": "vehicles",
-                "agency": "Department of Transportation",
+                "agency": "Transportation Team (fictional)",
             },
             {
                 "type": "Support Vehicles",
                 "quantity": int(vehicles * 0.2),
                 "unit": "vehicles",
-                "agency": "Multiple Agencies",
+                "agency": "Multiple Agencies (fictional)",
             },
         ]
 
@@ -383,14 +383,14 @@ class EmergencyResponseCoordinator:
 
     def _determine_lead_agency(self, emergency_type: EmergencyType) -> str:
         """Determine the lead agency for an emergency type."""
-        return self.LEAD_AGENCIES.get(emergency_type, "Office of Emergency Management")
+        return self.LEAD_AGENCIES.get(emergency_type, "Office of Emergency Management (fictional)")
 
     def _identify_supporting_agencies(self, emergency_type: EmergencyType) -> list[str]:
         """Identify supporting agencies for an emergency type."""
         return self.SUPPORTING_AGENCIES.get(emergency_type, [
-            "Fire Department (FDNY)",
-            "Police Department (NYPD)",
-            "Emergency Medical Services",
+            "Fire Department (fictional)",
+            "Police Department (fictional)",
+            "Emergency Medical Services (fictional)",
         ])
 
     def _create_timeline(self, scenario: EmergencyScenario) -> list[TimelineMilestone]:
@@ -408,7 +408,7 @@ class EmergencyResponseCoordinator:
                 phase="Assessment",
                 action="Complete initial damage assessment and resource survey",
                 target_time_hours=2.0,
-                responsible_agency="All responding agencies",
+                responsible_agency="All responding agencies (fictional)",
                 dependencies=["Immediate Response"],
             ),
             TimelineMilestone(
@@ -422,14 +422,14 @@ class EmergencyResponseCoordinator:
                 phase="Operations",
                 action="Full-scale response operations and evacuations if needed",
                 target_time_hours=min(12.0, duration * 0.25),
-                responsible_agency="Unified Command",
+                responsible_agency="Unified Command (fictional)",
                 dependencies=["Stabilization"],
             ),
             TimelineMilestone(
                 phase="Transition to Recovery",
                 action="Begin transition from response to recovery phase",
                 target_time_hours=min(duration * 0.75, 72.0),
-                responsible_agency="Office of Emergency Management",
+                responsible_agency="Office of Emergency Management (fictional)",
                 dependencies=["Operations"],
             ),
         ]
@@ -440,7 +440,7 @@ class EmergencyResponseCoordinator:
         """Generate immediate action items."""
         common_actions = [
             "Activate Emergency Operations Center (EOC)",
-            "Issue public safety alerts via Notify NYC",
+            "Discuss use of official alerts (simulation only)",
             "Deploy first responder units to affected area",
             "Establish incident command structure",
             "Begin preliminary damage assessment",

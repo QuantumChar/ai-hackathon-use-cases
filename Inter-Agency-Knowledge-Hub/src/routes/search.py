@@ -119,7 +119,7 @@ async def search():
                 "agency_name": r.agency.full_name,
                 "relevance_score": r.relevance_score,
                 "snippet": r.snippet,
-                "publication_date": r.publication_date.isoformat(),
+                "publication_date": r.publication_date.isoformat() if r.publication_date else None,
                 "document_type": r.document_type,
                 "citation": {
                     "formatted": r.citation.citation_format,

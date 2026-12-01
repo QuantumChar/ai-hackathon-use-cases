@@ -1,5 +1,7 @@
 """Tests for Compliance Engine."""
 
+from io import BytesIO
+
 import pytest
 
 from src.config import Settings
@@ -7,6 +9,7 @@ from src.core.compliance_engine import ComplianceEngine
 from src.models.enums import Severity, RuleCategory, DocumentFormat
 from src.models.compliance_rule import ComplianceRule
 from src.models.policy_document import PolicyDocument
+from src.main import create_app
 
 
 @pytest.fixture
@@ -39,6 +42,32 @@ All data encrypted using AES encryption.
 We have a harassment policy in place.
         """,
     )
+
+
+def test_report_outputs_include_training_notice():
+    client = create_app().test_client()
+    upload = client.post(
+        "/api/v1/documents",
+        data={"file": (BytesIO(b"Fictional training text."), "training.txt")},
+    )
+    assert upload.status_code == 201
+    document_id = upload.get_json()["id"]
+
+    analysis = client.post(f"/api/v1/documents/{document_id}/analyze")
+    assert analysis.status_code == 201
+    report_id = analysis.get_json()["report_id"]
+    notice = "Washington training example only - not a compliance determination."
+    assert analysis.get_json()["training_notice"] == notice
+
+    report = client.get(f"/api/v1/reports/{report_id}")
+    assert report.get_json()["training_notice"] == notice
+    listing = client.get("/api/v1/reports")
+    assert listing.get_json()["reports"][0]["training_notice"] == notice
+    export_json = client.get(f"/api/v1/reports/{report_id}/export?format=json")
+    assert export_json.get_json()["training_notice"] == notice
+    html = client.get(f"/api/v1/reports/{report_id}/export?format=html").get_data(as_text=True)
+    assert notice in html
+    assert html.index(notice) < html.index("Training pattern score")
 
 
 class TestComplianceEngine:

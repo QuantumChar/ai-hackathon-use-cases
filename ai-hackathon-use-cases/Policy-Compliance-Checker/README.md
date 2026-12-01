@@ -1,9 +1,11 @@
+> **Historical upstream copy:** New York content and claims below are not
+> current Washington lab guidance. See the [Washington exercises](../../README.md).
+
 # 📋 Automated Policy Review and Compliance Checker
 
 [![Tests](https://img.shields.io/badge/tests-59%2F59%20passing-brightgreen.svg)](./tests/)
 [![Python](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://python.org)
 [![Semantic Kernel](https://img.shields.io/badge/semantic--kernel-1.37.0-purple.svg)](https://github.com/microsoft/semantic-kernel)
-[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 > **🎯 Hackathon Ready!** Complete AI policy analysis system with 59 passing tests. Ready to run, extend, and customize!
 

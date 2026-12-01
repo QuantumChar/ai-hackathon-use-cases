@@ -1,7 +1,7 @@
 """
 InteractionLog and UserFeedback models for Constituent Services Agent.
 
-These models support LOADinG Act compliance audit trail and
+These models support an illustrative audit trail and
 constituent feedback collection.
 """
 
@@ -14,7 +14,7 @@ from pydantic import BaseModel, Field, field_validator
 
 class InteractionLog(BaseModel):
     """
-    Audit record for LOADinG Act compliance.
+    Example audit record; not proof of regulatory compliance.
 
     Records immutable audit data for each agent interaction,
     including query/response hashes and token usage.

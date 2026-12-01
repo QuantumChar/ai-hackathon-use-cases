@@ -22,8 +22,8 @@ def hurricane_scenario():
     return EmergencyScenario(
         incident_type=EmergencyType.HURRICANE,
         severity_level=SeverityLevel.SEVERE,
-        location="Manhattan, NYC",
-        coordinates=(40.7128, -74.0060),
+        location="Fictional Washington training area",
+        coordinates=(47.0, -120.0),
         affected_area_radius=10.0,
         estimated_population_affected=500000,
         duration_hours=72,
@@ -36,7 +36,7 @@ def fire_scenario():
     return EmergencyScenario(
         incident_type=EmergencyType.FIRE,
         severity_level=SeverityLevel.MODERATE,
-        location="Bronx, NYC",
+        location="Fictional Washington training area",
         affected_area_radius=2.0,
         estimated_population_affected=5000,
         duration_hours=8,
@@ -70,8 +70,12 @@ class TestEmergencyResponseCoordinator:
 
         assert plan is not None
         assert plan.scenario_id == hurricane_scenario.id
-        assert plan.lead_agency == "Office of Emergency Management"
+        assert plan.lead_agency == "Office of Emergency Management (fictional)"
+        assert "Fictional simulation only" in plan.training_notice
         assert "Fire Department" in str(plan.supporting_agencies)
+        assert all("(fictional)" in name for name in plan.supporting_agencies)
+        assert all("(fictional)" in resource["agency"] for resource in plan.resources)
+        assert all("(fictional)" in milestone["responsible_agency"] for milestone in plan.timeline_milestones)
         assert plan.personnel_count >= 500  # Hurricane requires significant resources
         assert plan.vehicle_count >= 50
         assert len(plan.timeline_milestones) == 5
@@ -96,7 +100,7 @@ class TestEmergencyResponseCoordinator:
 
     def test_determine_lead_agency(self, coordinator):
         """Test lead agency assignment."""
-        assert coordinator._determine_lead_agency(EmergencyType.HURRICANE) == "Office of Emergency Management"
+        assert coordinator._determine_lead_agency(EmergencyType.HURRICANE) == "Office of Emergency Management (fictional)"
         assert "Fire Department" in coordinator._determine_lead_agency(EmergencyType.FIRE)
         assert "Police Department" in coordinator._determine_lead_agency(EmergencyType.TERRORISM)
         assert "Health" in coordinator._determine_lead_agency(EmergencyType.PUBLIC_HEALTH)

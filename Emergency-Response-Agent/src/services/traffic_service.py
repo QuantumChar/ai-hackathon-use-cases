@@ -10,67 +10,67 @@ from ..models.emergency_models import TrafficCondition, EvacuationRoute
 class TrafficService:
     """Service for traffic conditions and evacuation route planning."""
 
-    # NYC evacuation zones and routes
-    NYC_EVACUATION_ZONES = {
+    # Fictional zones: these are not Washington evacuation zones.
+    TRAINING_ZONES = {
         "zone_a": {
-            "name": "Zone A - Coastal Areas",
-            "areas": ["Lower Manhattan", "Brooklyn Waterfront", "Staten Island Shore"],
+            "name": "Fictional Training Zone A",
+            "areas": ["Fictional Area A"],
             "population": 370000,
         },
         "zone_b": {
-            "name": "Zone B - Low-lying Areas",
-            "areas": ["South Bronx", "East Harlem", "Coney Island"],
+            "name": "Fictional Training Zone B",
+            "areas": ["Fictional Area B"],
             "population": 200000,
         },
         "zone_c": {
-            "name": "Zone C - Elevated Flood Risk",
-            "areas": ["Queens Waterfront", "Rockaway Peninsula"],
+            "name": "Fictional Training Zone C",
+            "areas": ["Fictional Area C"],
             "population": 110000,
         },
     }
 
-    NYC_EVACUATION_ROUTES = [
+    TRAINING_ROUTES = [
         {
             "route_id": "rt_001",
-            "name": "FDR Drive North",
-            "start_location": "Lower Manhattan",
-            "end_location": "Upper East Side",
+            "name": "Fictional Training Route 1",
+            "start_location": "Fictional Area A",
+            "end_location": "Fictional Area B",
             "distance_miles": 8.5,
             "normal_time_minutes": 25,
             "capacity_per_hour": 3500,
         },
         {
             "route_id": "rt_002",
-            "name": "West Side Highway North",
-            "start_location": "Battery Park",
-            "end_location": "George Washington Bridge",
+            "name": "Fictional Training Route 2",
+            "start_location": "Fictional Area A",
+            "end_location": "Fictional Area C",
             "distance_miles": 11.2,
             "normal_time_minutes": 30,
             "capacity_per_hour": 4000,
         },
         {
             "route_id": "rt_003",
-            "name": "Brooklyn-Queens Expressway",
-            "start_location": "Brooklyn Waterfront",
-            "end_location": "Long Island Expressway",
+            "name": "Fictional Training Route 3",
+            "start_location": "Fictional Area A",
+            "end_location": "Fictional Area B",
             "distance_miles": 15.0,
             "normal_time_minutes": 40,
             "capacity_per_hour": 4500,
         },
         {
             "route_id": "rt_004",
-            "name": "Belt Parkway East",
-            "start_location": "Coney Island",
-            "end_location": "JFK Area",
+            "name": "Fictional Training Route 4",
+            "start_location": "Fictional Area B",
+            "end_location": "Fictional Area C",
             "distance_miles": 12.8,
             "normal_time_minutes": 35,
             "capacity_per_hour": 3800,
         },
         {
             "route_id": "rt_005",
-            "name": "Bronx River Parkway North",
-            "start_location": "South Bronx",
-            "end_location": "Westchester Border",
+            "name": "Fictional Training Route 5",
+            "start_location": "Fictional Area B",
+            "end_location": "Fictional Area C",
             "distance_miles": 10.5,
             "normal_time_minutes": 28,
             "capacity_per_hour": 3200,
@@ -93,7 +93,7 @@ class TrafficService:
         """
         conditions = []
 
-        routes = self.NYC_EVACUATION_ROUTES
+        routes = self.TRAINING_ROUTES
         if route_id:
             routes = [r for r in routes if r["route_id"] == route_id]
 
@@ -146,14 +146,14 @@ class TrafficService:
         Returns:
             List of EvacuationRoute objects
         """
-        zone_info = self.NYC_EVACUATION_ZONES.get(zone, self.NYC_EVACUATION_ZONES["zone_a"])
+        zone_info = self.TRAINING_ZONES.get(zone, self.TRAINING_ZONES["zone_a"])
         zone_population = population or zone_info["population"]
 
         # Get current traffic conditions
         traffic = {c.route_name: c for c in self.get_traffic_conditions()}
 
         routes = []
-        for route_data in self.NYC_EVACUATION_ROUTES:
+        for route_data in self.TRAINING_ROUTES:
             # Check if route serves this zone
             route_zones = {
                 "rt_001": ["zone_a"],
@@ -211,13 +211,13 @@ class TrafficService:
         """Analyze potential bottlenecks on a route."""
         bottlenecks = []
 
-        # Known bottleneck points
+        # Fictional bottleneck points
         route_bottlenecks = {
-            "rt_001": ["23rd Street entrance", "42nd Street exit", "96th Street merge"],
-            "rt_002": ["Holland Tunnel entrance", "Lincoln Tunnel area", "GW Bridge approach"],
-            "rt_003": ["Atlantic Avenue junction", "Kosciuszko Bridge", "LIE interchange"],
-            "rt_004": ["Sheepshead Bay curve", "Rockaway Parkway exit", "Cross Bay Bridge"],
-            "rt_005": ["Bronx Zoo area", "Gun Hill Road exit", "Yonkers border"],
+            "rt_001": ["Fictional junction 1"],
+            "rt_002": ["Fictional junction 2"],
+            "rt_003": ["Fictional junction 3"],
+            "rt_004": ["Fictional junction 4"],
+            "rt_005": ["Fictional junction 5"],
         }
 
         # Add route-specific bottlenecks based on congestion
@@ -253,7 +253,7 @@ class TrafficService:
             Dictionary with capacity analysis
         """
         routes = self.optimize_evacuation_routes(zone)
-        zone_info = self.NYC_EVACUATION_ZONES.get(zone, self.NYC_EVACUATION_ZONES["zone_a"])
+        zone_info = self.TRAINING_ZONES.get(zone, self.TRAINING_ZONES["zone_a"])
 
         # Sum up capacity from all available routes
         total_capacity = sum(
@@ -292,13 +292,12 @@ class TrafficService:
 
     def get_public_transportation_status(self) -> dict:
         """
-        Get MTA public transportation status for evacuation support.
+        Get fictional transportation status for a training simulation.
 
         Returns:
             Dictionary with transit status
         """
-        # Mock MTA status
-        subway_lines = ["1", "2", "3", "4", "5", "6", "7", "A", "C", "E", "B", "D", "F", "M", "N", "Q", "R", "W", "J", "Z", "L", "G", "S"]
+        subway_lines = ["TRAINING-A", "TRAINING-B", "TRAINING-C"]
 
         line_statuses = {}
         for line in subway_lines:
@@ -320,7 +319,7 @@ class TrafficService:
 
         return {
             "subway": {
-                "overall_status": "operational" if sum(1 for s in line_statuses.values() if s == "good_service") > 15 else "degraded",
+                "overall_status": "operational" if sum(1 for s in line_statuses.values() if s == "good_service") > len(subway_lines) / 2 else "degraded",
                 "line_status": line_statuses,
                 "evacuation_capacity_per_hour": 50000,  # passengers
             },
@@ -331,7 +330,7 @@ class TrafficService:
             },
             "ferry": {
                 "operational": True,
-                "routes_available": ["Staten Island Ferry", "NYC Ferry - East River"],
+                "routes_available": ["Fictional Training Ferry"],
                 "capacity_per_hour": 8000,
             },
         }

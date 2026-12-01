@@ -1,0 +1,11 @@
+# Dependencies for the offline Washington training demos and their focused tests.
+# Cloud integrations have additional requirements and are not part of this setup.
+pydantic>=2.10,<3
+pydantic-settings>=2.7,<3
+python-dotenv>=1,<2
+flask>=3.1,<4
+flask-cors>=4,<7
+requests>=2.31,<3
+aiosqlite>=0.21,<1
+pytest>=8.4,<9
+pytest-asyncio>=0.25,<1

@@ -1,4 +1,4 @@
-"""ProcessingLog model for audit trail (LOADinG Act compliance)."""
+"""ProcessingLog model for an illustrative audit trail."""
 
 from datetime import datetime
 from typing import Any, Optional
@@ -11,11 +11,11 @@ from . import LogAction
 
 class ProcessingLog(BaseModel):
     """
-    Audit trail for LOADinG Act compliance.
+    Example audit trail; not evidence of compliance.
     Records all processing steps and user actions.
 
     These records are immutable - no updates allowed.
-    Retention: 7 years per compliance requirement.
+    The sample retention period is illustrative, not an agency policy.
     """
 
     # Primary key

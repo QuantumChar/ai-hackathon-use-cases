@@ -1,0 +1,14 @@
+{
+  "agency": "ESD",
+  "name": "Washington Employment Security Department",
+  "website": "https://esd.wa.gov",
+  "documents": [
+    {
+      "title": "Applying for unemployment benefits",
+      "url": "https://esd.wa.gov/get-financial-help/unemployment-benefits/applying-unemployment-benefits",
+      "summary": "Official Washington unemployment benefits application guidance.",
+      "content": "Consult the Employment Security Department for current unemployment benefits application guidance.",
+      "type": "webpage"
+    }
+  ]
+}

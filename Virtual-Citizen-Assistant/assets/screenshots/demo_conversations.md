@@ -1,3 +1,7 @@
+> **Historical upstream examples:** These New York conversations are not
+> part of the current exercise. Do not provide real personal information.
+> See the [Washington virtual assistant exercise](../../README.md).
+
 # Test Conversations for Virtual Citizen Assistant Demo
 
 ## Conversation 1: Trash Pickup Inquiry

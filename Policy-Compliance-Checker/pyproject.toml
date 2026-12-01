@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "policy-compliance-checker"
 version = "0.1.0"
-description = "AI-powered policy document compliance checking system for NY State Hackathon"
+description = "Washington policy-review training prototype; not a compliance determination"
 readme = "README.md"
 requires-python = ">=3.11"
 license = {text = "MIT"}

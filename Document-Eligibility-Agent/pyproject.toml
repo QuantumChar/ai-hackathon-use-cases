@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "document-eligibility-agent"
 version = "0.1.0"
-description = "AI-powered document processing agent for NY State eligibility verification"
+description = "Washington document-processing training prototype; no eligibility determinations"
 readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.11"

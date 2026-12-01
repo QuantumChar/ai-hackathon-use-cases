@@ -1,0 +1,16 @@
+{
+  "agency": "dol",
+  "name": "Washington Department of Licensing",
+  "description": "Training configuration for driver licensing and vehicle services.",
+  "enabled": true,
+  "index_settings": {
+    "index_name": "agency-docs-dol",
+    "vector_dimensions": 1536,
+    "semantic_config": "default-semantic"
+  },
+  "permission_groups": ["DOL_Staff", "DOL_Manager", "DOL_Admin"],
+  "admin_groups": ["DOL_Admin"],
+  "base_url": "https://dol.wa.gov",
+  "document_types": ["policy", "procedure", "form", "guideline", "regulation"],
+  "sync_schedule": "0 0 * * *"
+}

@@ -22,7 +22,7 @@ from src.agent import ConstituentAgent, MockFoundryIQKnowledgeBase
 def print_header():
     """Print demo header."""
     print("\n" + "=" * 70)
-    print("  Constituent Services Agent - WA license / NY legacy examples")
+    print("  Washington Constituent Services Agent - Training Demo")
     print("  Mode: MOCK (no Azure services required)")
     print("=" * 70 + "\n")
 
@@ -36,13 +36,13 @@ def print_section(title: str):
 
 async def demo_basic_query():
     """Demonstrate basic Q&A functionality."""
-    print_section("Demo 1: Basic SNAP Benefits Query")
+    print_section("Demo 1: Washington Basic Food Query")
 
     # Initialize agent with mock knowledge base
     kb = MockFoundryIQKnowledgeBase()
     agent = ConstituentAgent(knowledge_base=kb)
 
-    query = "How do I apply for SNAP benefits?"
+    query = "How do I apply for Basic Food benefits?"
     print(f"User: {query}\n")
 
     result = await agent.process_query(query)
@@ -61,9 +61,9 @@ async def demo_basic_query():
         print(f"\nDisclaimer: {result.disclaimer}")
 
 
-async def demo_dmv_query():
-    """Demonstrate DMV services query."""
-    print_section("Demo 2: DMV License Renewal Query")
+async def demo_license_query():
+    """Demonstrate Washington license renewal query."""
+    print_section("Demo 2: Washington License Renewal Query")
 
     kb = MockFoundryIQKnowledgeBase()
     agent = ConstituentAgent(knowledge_base=kb)
@@ -80,6 +80,7 @@ async def demo_dmv_query():
         print(f"\nCitations ({len(result.citations)}):")
         for i, cite in enumerate(result.citations, 1):
             print(f"  [{i}] {cite.title} ({cite.agency})")
+            print(f"      {cite.url}")
 
 
 async def demo_low_confidence():
@@ -89,7 +90,7 @@ async def demo_low_confidence():
     kb = MockFoundryIQKnowledgeBase()
     agent = ConstituentAgent(knowledge_base=kb, confidence_threshold=0.5)
 
-    query = "What is the status of my unemployment claim?"
+    query = "What is the status of my claim?"
     print(f"User: {query}\n")
 
     result = await agent.process_query(query)
@@ -98,7 +99,7 @@ async def demo_low_confidence():
     print(f"Confidence: {result.confidence:.1%}")
 
     if result.should_escalate:
-        print("\nAgent suggests escalation to human agent")
+        print("\nThe mock suggests a simulated referral; no support queue is connected.")
 
     if result.suggested_actions:
         print("\nSuggested Actions:")
@@ -113,7 +114,7 @@ async def demo_eligibility_query():
     kb = MockFoundryIQKnowledgeBase()
     agent = ConstituentAgent(knowledge_base=kb)
 
-    query = "Am I eligible for Medicaid?"
+    query = "Am I eligible for Apple Health?"
     print(f"User: {query}\n")
 
     result = await agent.process_query(query)
@@ -151,7 +152,7 @@ async def demo_interactive():
                 print(f"[Sources: {', '.join(c.agency for c in result.citations)}]")
 
             if result.should_escalate:
-                print("[Consider talking to a human agent for more help]")
+                print("[Simulation only: consult the agency's official contact options]")
 
             print()
 
@@ -168,7 +169,7 @@ async def main():
 
     # Run automated demos
     await demo_basic_query()
-    await demo_dmv_query()
+    await demo_license_query()
     await demo_low_confidence()
     await demo_eligibility_query()
 

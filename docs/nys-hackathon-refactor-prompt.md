@@ -1,3 +1,7 @@
+> **Historical upstream prompt:** Do not run these New York refactor
+> instructions for the current exercise. See the
+> [Washington lab guide](../WA-STATE-LAB.md).
+
 # Claude Code Prompt: NY State AI Hackathon Refactor
 
 ## Context

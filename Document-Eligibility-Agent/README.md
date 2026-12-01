@@ -1,117 +1,47 @@
-# Document Eligibility Agent
+# Document processing: fictional Washington training data
 
-AI-powered document processing system for NY State social services. Automatically processes eligibility documents (W-2s, pay stubs, utility bills) using Azure Document Intelligence and Semantic Kernel.
+**Goal:** Use Copilot to improve how a mock document-processing pipeline
+displays fictional sensitive fields. The demo fabricates documents and
+extractions; it does not read an actual inbox, perform live OCR, decide
+eligibility, or prove that sensitive data is protected in every API.
+Never use real documents or personal information.
 
-## Quick Start
+Complete [shared setup](../WA-STATE-LAB.md), then run from the repository root
+in Windows PowerShell:
 
-### 1. Setup Environment
-
-```bash
-# Create virtual environment
-python -m venv venv
-
-# Activate (Windows)
-venv\Scripts\activate
-
-# Activate (Mac/Linux)
-source venv/bin/activate
-
-# Install dependencies
-pip install -r requirements.txt
+```powershell
+cd .\Document-Eligibility-Agent
+..\.venv\Scripts\python.exe demo.py
 ```
 
-### 2. Run Demo (Mock Mode)
+Expected: a Washington training notice, fictional document metadata,
+extracted fields, and illustrative validation results. Values and confidence
+scores are simulated. The `sample_documents` folder describes placeholders,
+not actual PDFs.
 
-No Azure services required:
+## Plan and improve
 
-```bash
-python demo.py
+Ask Copilot:
+
+```text
+Trace how demo.py calls Extraction.get_display_value in
+src/models/extraction.py. Plan a change so is_pii=True returns
+"[REDACTED]" when include_pii=False, even if a caller supplied a display
+value containing the full fictional value. Keep non-PII and
+include_pii=True behavior unchanged. Identify existing tests to update and
+add focused tests with invented values only. Explain why this single display
+change does not secure raw fields or every API. Do not edit yet.
 ```
 
-### 3. Run Tests
+Review the plan and authorize the edits and tests. Run the demo again and
+inspect an affected fictional field; it should display `[REDACTED]`. Do not
+claim that the training app is safe for real personal data.
 
-```bash
-python -m pytest tests/ -v
+## Test and review
+
+```powershell
+..\.venv\Scripts\python.exe -m pytest -q tests\unit
 ```
 
-## Features
-
-- **Document OCR**: Extract text from scanned documents using Azure Document Intelligence
-- **Intelligent Classification**: Automatically identify document types
-- **Data Extraction**: Extract key fields (income, employer, dates)
-- **PII Detection**: Automatic detection and masking of sensitive data
-- **Confidence Scoring**: Quality metrics for extracted data
-- **Eligibility Assessment**: Rule-based benefit calculations
-
-## Supported Document Types
-
-| Document | Fields Extracted |
-|----------|-----------------|
-| W-2 Forms | Wages, employer, tax year |
-| Pay Stubs | Gross pay, pay period, employer |
-| Utility Bills | Provider, address, amount due |
-| Bank Statements | Institution, balance, transactions |
-| Driver's Licenses | Name, DOB, expiration |
-| Birth Certificates | Name, DOB, parents |
-| Lease Agreements | Landlord, address, rent amount |
-
-## Project Structure
-
-```
-Document-Eligibility-Agent/
-├── src/
-│   ├── agent/           # Processing agents
-│   ├── api/             # Flask routes
-│   ├── config/          # Settings
-│   ├── models/          # Document models
-│   ├── services/        # OCR, email, storage services
-│   └── plugins/         # Semantic Kernel plugins
-├── sample_documents/    # Test documents
-├── static/              # Web interface assets
-├── tests/               # Test suite (86 tests)
-├── demo.py              # Interactive demo
-└── requirements.txt
-```
-
-## Configuration
-
-For Azure services, create a `.env` file based on `.env.example`:
-
-```env
-USE_MOCK_SERVICES=false
-
-# Azure OpenAI (Required)
-AZURE_OPENAI_ENDPOINT=https://your-resource-name.openai.azure.com
-AZURE_OPENAI_KEY=your-api-key
-AZURE_OPENAI_DEPLOYMENT_NAME=gpt-4o
-AZURE_OPENAI_API_VERSION=2024-02-15-preview
-
-# Azure Document Intelligence (Required for OCR)
-AZURE_DOCUMENT_INTELLIGENCE_ENDPOINT=https://your-doc-intel.cognitiveservices.azure.com
-AZURE_DOCUMENT_INTELLIGENCE_KEY=your-key
-```
-
-**Where to find these values:**
-1. **Azure OpenAI**: Azure Portal → Your OpenAI resource → Keys and Endpoint
-2. **Document Intelligence**: Azure Portal → Your Document Intelligence resource → Keys and Endpoint
-3. **Deployment Name**: Azure AI Studio → Deployments (e.g., `gpt-4o`)
-
-## Eligibility Programs
-
-- **SNAP**: Supplemental Nutrition Assistance Program
-- **Medicaid**: Healthcare coverage
-- **Housing Assistance**: Rental subsidies
-- **HEAP**: Home Energy Assistance Program
-
-## Tech Stack
-
-- **Azure Document Intelligence**: OCR and document parsing
-- **Microsoft Graph**: Email processing
-- **Semantic Kernel**: AI orchestration
-- **Azure OpenAI**: Intelligent extraction
-- **Flask**: Web API framework
-- **Pydantic**: Data validation
-
-## Hackathon Team
-
-NY State AI Hackathon - January 2026
+Review the changed tests and code, including the existing authorized and
+non-PII cases. Return to [shared review and save](../WA-STATE-LAB.md#4-review-and-save-your-work).

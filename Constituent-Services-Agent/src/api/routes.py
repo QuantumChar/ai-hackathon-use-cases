@@ -185,7 +185,7 @@ async def send_message():
     if computed_confidence < get_settings().confidence_threshold:
         suggested_actions.append({
             "type": "escalate",
-            "label": "Talk to a human agent",
+            "label": "Simulate a referral",
             "value": f"/conversations/{session_id}/escalate",
         })
 
@@ -253,17 +253,17 @@ def end_conversation(session_id: str):
 @api.route("/conversations/<session_id>/escalate", methods=["POST"])
 def escalate_conversation(session_id: str):
     """
-    POST /conversations/{session_id}/escalate - Escalate to human agent.
+    POST /conversations/{session_id}/escalate - Simulate a referral.
 
     Request body:
         - reason: str (optional) - Reason for escalation
 
-    Returns escalation details including queue position.
+    Returns a local training notice; no support queue is connected.
     """
     if session_id not in _conversations:
         raise NotFoundError(f"Conversation {session_id} not found")
 
-    data = request.get_json() or {}
+    data = (request.get_json() or {}) if request.data else {}
     reason = data.get("reason", "User requested human assistance")
 
     conversation = _conversations[session_id]
@@ -272,11 +272,13 @@ def escalate_conversation(session_id: str):
     conversation["escalation_reason"] = reason
     conversation["updated_at"] = datetime.utcnow().isoformat() + "Z"
 
-    # Mock escalation response
     return jsonify({
         "escalation_id": str(uuid4()),
-        "estimated_wait_time": 5,  # minutes
-        "queue_position": 3,
+        "simulated": True,
+        "message": (
+            "Training simulation only: no human support queue is connected. "
+            "Consult the relevant agency's official website for contact options."
+        ),
     })
 
 

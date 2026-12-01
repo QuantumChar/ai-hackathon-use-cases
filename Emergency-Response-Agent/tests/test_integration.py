@@ -50,7 +50,7 @@ class TestScenarioEndpoints:
         response = client.post("/api/v1/scenarios", json={
             "incident_type": "hurricane",
             "severity_level": 4,
-            "location": "Manhattan, NYC",
+            "location": "Fictional Washington training area",
             "affected_area_radius": 10.0,
             "estimated_population_affected": 500000,
             "duration_hours": 72,
@@ -78,7 +78,7 @@ class TestScenarioEndpoints:
         client.post("/api/v1/scenarios", json={
             "incident_type": "fire",
             "severity_level": 3,
-            "location": "Bronx",
+            "location": "Fictional Washington training area",
             "affected_area_radius": 2.0,
             "estimated_population_affected": 5000,
             "duration_hours": 8,
@@ -97,7 +97,7 @@ class TestScenarioEndpoints:
         create_response = client.post("/api/v1/scenarios", json={
             "incident_type": "flood",
             "severity_level": 3,
-            "location": "Queens",
+            "location": "Fictional Washington training area",
             "affected_area_radius": 5.0,
             "estimated_population_affected": 100000,
             "duration_hours": 24,
@@ -128,8 +128,8 @@ class TestPlanGeneration:
         create_response = client.post("/api/v1/scenarios", json={
             "incident_type": "hurricane",
             "severity_level": 4,
-            "location": "Manhattan",
-            "coordinates": [40.7128, -74.0060],
+            "location": "Fictional Washington training area",
+            "coordinates": [47.0, -120.0],
             "affected_area_radius": 10.0,
             "estimated_population_affected": 500000,
             "duration_hours": 72,
@@ -146,6 +146,11 @@ class TestPlanGeneration:
         assert data["lead_agency"] is not None
         assert len(data["supporting_agencies"]) > 0
         assert data["personnel_count"] > 0
+        assert "Fictional simulation only" in data["training_notice"]
+
+        retrieved = client.get(f"/api/v1/plans/{data['id']}")
+        assert retrieved.status_code == 200
+        assert retrieved.get_json()["training_notice"] == data["training_notice"]
 
     def test_generate_plan_not_found(self, client):
         """Test generating plan for nonexistent scenario."""
@@ -159,13 +164,14 @@ class TestWeatherEndpoints:
 
     def test_get_current_weather(self, client):
         """Test getting current weather."""
-        response = client.get("/api/v1/weather/current?lat=40.7128&lon=-74.0060")
+        response = client.get("/api/v1/weather/current?lat=47.0&lon=-120.0")
 
         assert response.status_code == 200
         data = response.get_json()
         assert "temperature_f" in data
         assert "wind_speed_mph" in data
         assert "conditions" in data
+        assert "simulated" in data["training_notice"]
 
     def test_get_weather_missing_params(self, client):
         """Test weather endpoint without required params."""
@@ -175,7 +181,7 @@ class TestWeatherEndpoints:
 
     def test_get_forecast(self, client):
         """Test getting weather forecast."""
-        response = client.get("/api/v1/weather/forecast?lat=40.7128&lon=-74.0060&hours=12")
+        response = client.get("/api/v1/weather/forecast?lat=47.0&lon=-120.0&hours=12")
 
         assert response.status_code == 200
         data = response.get_json()
@@ -185,8 +191,8 @@ class TestWeatherEndpoints:
     def test_assess_weather_risk(self, client):
         """Test weather risk assessment."""
         response = client.post("/api/v1/weather/risk", json={
-            "lat": 40.7128,
-            "lon": -74.0060,
+            "lat": 47.0,
+            "lon": -120.0,
         })
 
         assert response.status_code == 200
@@ -206,6 +212,7 @@ class TestEvacuationEndpoints:
         data = response.get_json()
         assert "routes" in data
         assert len(data["routes"]) > 0
+        assert "simulated" in data["training_notice"]
 
     def test_calculate_capacity(self, client):
         """Test evacuation capacity calculation."""
@@ -239,6 +246,7 @@ class TestHistoricalEndpoints:
         assert response.status_code == 200
         data = response.get_json()
         assert "results" in data
+        assert "simulated" in data["training_notice"]
 
     def test_search_historical_with_filters(self, client):
         """Test searching with filters."""
@@ -270,8 +278,8 @@ class TestEndToEnd:
         create_response = client.post("/api/v1/scenarios", json={
             "incident_type": "fire",
             "severity_level": 3,
-            "location": "Brooklyn, NYC",
-            "coordinates": [40.6782, -73.9442],
+            "location": "Fictional Washington training area",
+            "coordinates": [47.0, -120.0],
             "affected_area_radius": 2.0,
             "estimated_population_affected": 10000,
             "duration_hours": 8,
@@ -280,7 +288,7 @@ class TestEndToEnd:
         scenario_id = create_response.get_json()["id"]
 
         # 2. Get weather for location
-        weather_response = client.get("/api/v1/weather/current?lat=40.6782&lon=-73.9442")
+        weather_response = client.get("/api/v1/weather/current?lat=47.0&lon=-120.0")
         assert weather_response.status_code == 200
 
         # 3. Generate response plan

@@ -1,5 +1,8 @@
 # Employee Code of Conduct
 
+**Fictional training document.** Its statements are examples, not current
+Washington agency policy, legal advice, or a compliance determination.
+
 ## Purpose
 
 This Code of Conduct establishes the standards of behavior expected of all employees regardless of position, role, or tenure.
@@ -25,7 +28,7 @@ We may share data with third party vendors for benefits administration. Written 
 
 ### Data Retention
 
-Employee records are retained for 7 years after separation per legal requirements. After this period, data must be securely destroyed.
+Follow the agency's approved records retention schedule and disposal procedures.
 
 ## IT Security
 

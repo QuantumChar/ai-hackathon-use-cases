@@ -21,7 +21,7 @@ class TestEmergencyScenario:
         scenario = EmergencyScenario(
             incident_type=EmergencyType.HURRICANE,
             severity_level=SeverityLevel.SEVERE,
-            location="Manhattan, NYC",
+            location="Fictional Washington training area",
             affected_area_radius=10.0,
             estimated_population_affected=500000,
             duration_hours=72,
@@ -37,21 +37,21 @@ class TestEmergencyScenario:
         scenario = EmergencyScenario(
             incident_type=EmergencyType.FLOOD,
             severity_level=SeverityLevel.MODERATE,
-            location="Brooklyn",
-            coordinates=(40.6782, -73.9442),
+            location="Fictional Washington training area",
+            coordinates=(47.0, -120.0),
             affected_area_radius=5.0,
             estimated_population_affected=100000,
             duration_hours=24,
         )
 
-        assert scenario.coordinates == (40.6782, -73.9442)
+        assert scenario.coordinates == (47.0, -120.0)
 
     def test_scenario_severity_from_int(self):
         """Test that severity can be provided as int."""
         scenario = EmergencyScenario(
             incident_type="fire",
             severity_level=4,
-            location="Bronx",
+            location="Fictional Washington training area",
             affected_area_radius=2.0,
             estimated_population_affected=5000,
             duration_hours=8,
@@ -64,7 +64,7 @@ class TestEmergencyScenario:
         scenario = EmergencyScenario(
             incident_type="earthquake",
             severity_level=5,
-            location="Queens",
+            location="Fictional Washington training area",
             affected_area_radius=15.0,
             estimated_population_affected=1000000,
             duration_hours=168,
@@ -107,7 +107,7 @@ class TestEmergencyResponsePlan:
         plan = EmergencyResponsePlan(
             scenario_id="test-scenario-1",
             lead_agency="Office of Emergency Management",
-            supporting_agencies=["FDNY", "NYPD"],
+            supporting_agencies=["Training Fire Service", "Training Police Service"],
             response_phase=ResponsePhase.PREPARATION,
             coordination_status=CoordinationStatus.ACTIVE,
             personnel_count=500,
@@ -124,14 +124,14 @@ class TestEmergencyResponsePlan:
         from src.models import ResponsePhase, CoordinationStatus
 
         resources = [
-            {"type": "First Responders", "quantity": 200, "agency": "FDNY"},
-            {"type": "Medical Personnel", "quantity": 100, "agency": "EMS"},
+            {"type": "First Responders", "quantity": 200, "agency": "Training Fire Service"},
+            {"type": "Medical Personnel", "quantity": 100, "agency": "Training Medical Service"},
         ]
 
         plan = EmergencyResponsePlan(
             scenario_id="test-scenario-2",
-            lead_agency="FDNY",
-            supporting_agencies=["NYPD"],
+            lead_agency="Training Fire Service",
+            supporting_agencies=["Training Police Service"],
             response_phase=ResponsePhase.RESPONSE,
             coordination_status=CoordinationStatus.ACTIVE,
             personnel_count=300,
@@ -171,9 +171,9 @@ class TestEvacuationRoute:
         """Test creating evacuation route."""
         route = EvacuationRoute(
             route_id="rt_001",
-            name="FDR Drive North",
-            start_location="Lower Manhattan",
-            end_location="Upper East Side",
+            name="Fictional training route A",
+            start_location="Training area A",
+            end_location="Training area B",
             distance_miles=8.5,
             estimated_time_minutes=45,
             capacity_per_hour=3500,
@@ -194,13 +194,13 @@ class TestHistoricalIncident:
             id="hist_test",
             incident_type="hurricane",
             severity=4,
-            date=datetime(2012, 10, 29),
-            location="NYC",
+            date=datetime(2025, 1, 15),
+            location="Fictional Washington training area",
             affected_population=8000000,
             response_time_hours=2.5,
             lessons_learned=["Lesson 1", "Lesson 2"],
             recommendations=["Rec 1"],
-            outcome="Significant damage",
+            outcome="Fictional scenario",
         )
 
         assert incident.id == "hist_test"

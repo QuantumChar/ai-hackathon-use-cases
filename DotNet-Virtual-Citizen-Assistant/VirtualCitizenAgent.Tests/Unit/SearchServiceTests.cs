@@ -68,6 +68,8 @@ public class SearchServiceTests
         // Assert
         result.Should().NotBeNull();
         result!.Id.Should().Be(documentId);
+        result.Url.Should().Be("https://dol.wa.gov/driver-licenses-and-permits/renew-or-replace-driver-license/renew-driver-license");
+        result.LastUpdated.Should().BeNull();
     }
 
     [Fact]
@@ -110,13 +112,12 @@ public class SearchServiceTests
     }
 
     [Fact]
-    public async Task GetRecentDocumentsAsync_ReturnsDocuments()
+    public async Task GetRecentDocumentsAsync_ExcludesDocumentsWithUnknownDates()
     {
         // Act
         var result = await _sut.GetRecentDocumentsAsync(days: 30, top: 5);
 
         // Assert
-        result.Should().NotBeEmpty();
-        result.Count.Should().BeLessOrEqualTo(5);
+        result.Should().BeEmpty();
     }
 }

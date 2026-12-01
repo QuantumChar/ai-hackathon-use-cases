@@ -2,7 +2,7 @@
 
 import pytest
 from flask import Flask
-from src.api.routes import api
+from src.api.routes import api, _conversations
 from src.api.middleware import setup_error_handlers
 from src.config.settings import get_settings
 
@@ -94,6 +94,17 @@ class TestEscalationEndpoint:
         response = client.post("/api/v1/conversations/nonexistent-id/escalate")
 
         assert response.status_code == 404
+
+    def test_escalation_is_explicitly_simulated(self, client, monkeypatch):
+        monkeypatch.setitem(_conversations, "training-session", {})
+        response = client.post("/api/v1/conversations/training-session/escalate")
+
+        assert response.status_code == 200
+        result = response.get_json()
+        assert result["simulated"] is True
+        assert "no human support queue" in result["message"].lower()
+        assert "estimated_wait_time" not in result
+        assert "queue_position" not in result
 
 
 class TestFeedbackEndpoint:

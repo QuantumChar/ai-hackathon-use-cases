@@ -25,6 +25,7 @@ class ComplianceReport(BaseModel):
     """A complete compliance analysis report."""
 
     id: str = Field(default_factory=lambda: str(uuid4()))
+    training_notice: str = "Washington training example only - not a compliance determination."
     document_id: str
     document_name: str
     summary: ReportSummary

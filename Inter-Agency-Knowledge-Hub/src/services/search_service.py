@@ -9,7 +9,7 @@ from ..core.permission_filter import PermissionFilter
 from ..core.citation_builder import CitationBuilder
 from ..models.search import SearchQuery, SearchResponse, SearchResult
 from ..models.user import UserPermissions
-from ..models.enums import Agency
+from ..models.enums import Agency, DocumentClassification
 from .audit_service import AuditService
 
 logger = logging.getLogger("knowledge_hub")
@@ -75,17 +75,23 @@ class SearchService:
         for result in response.results:
             # Get full document to check permissions
             doc = await self.search_engine.get_document(result.document_id)
-            if doc:
-                can_access = self.permission_filter.check_document_access(
-                    permissions=permissions,
-                    agency=Agency(doc.get("agency", "dmv")),
-                    classification=doc.get("classification", "public"),
-                    allowed_groups=doc.get("allowed_groups", []),
-                )
-                if can_access:
-                    filtered_results.append(result)
-            else:
-                # Document not found in search engine, include result anyway
+            if not doc:
+                logger.warning("Cannot verify access to document %s", result.document_id)
+                continue
+            try:
+                agency = Agency(doc["agency"])
+                classification = DocumentClassification(doc["classification"])
+            except (KeyError, TypeError, ValueError):
+                logger.warning("Invalid agency or classification for document %s", result.document_id)
+                continue
+
+            can_access = self.permission_filter.check_document_access(
+                permissions=permissions,
+                agency=agency,
+                classification=classification,
+                allowed_groups=doc.get("allowed_groups", []),
+            )
+            if can_access:
                 filtered_results.append(result)
 
         response.results = filtered_results
@@ -118,11 +124,10 @@ class SearchService:
             return None
 
         # Check access
-        from ..models.enums import DocumentClassification
         try:
-            agency = Agency(doc.get("agency", "dmv"))
-            classification = DocumentClassification(doc.get("classification", "public"))
-        except ValueError:
+            agency = Agency(doc["agency"])
+            classification = DocumentClassification(doc["classification"])
+        except (KeyError, TypeError, ValueError):
             logger.error(f"Invalid agency/classification for document {document_id}")
             return None
 

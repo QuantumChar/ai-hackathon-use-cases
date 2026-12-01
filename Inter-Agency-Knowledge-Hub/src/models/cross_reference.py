@@ -74,7 +74,7 @@ class CrossReferenceResponse(BaseModel):
 
     document_id: str = Field(..., description="Source document ID")
     document_title: str = Field(default="", description="Source document title")
-    source_agency: Agency = Field(..., description="Source document agency")
+    source_agency: Optional[Agency] = Field(..., description="Source document agency, if found")
     cross_references: list[CrossReference] = Field(
         default_factory=list,
         description="Found cross-references",

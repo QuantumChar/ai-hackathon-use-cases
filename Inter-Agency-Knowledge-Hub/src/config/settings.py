@@ -81,8 +81,8 @@ class Settings(BaseSettings):
 
     # Database Configuration
     database_path: str = Field(
-        default="./data/audit.db",
-        description="SQLite database path",
+        default="./data/wa-training-audit.db",
+        description="SQLite database path for the Washington training mock",
     )
 
     # Cache Settings

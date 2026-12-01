@@ -177,10 +177,10 @@ class ReviewPendingResponse(BaseModel):
         description="User message",
     )
     estimated_review_time: str = Field(
-        default="24 hours",
+        default="Not applicable - simulation only",
         description="Estimated time for review",
     )
     contact_email: str = Field(
-        default="support@agency.ny.gov",
+        default="",
         description="Contact for inquiries",
     )

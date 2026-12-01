@@ -51,12 +51,12 @@ class CrossReferenceService:
         if not source_doc:
             return CrossReferenceResponse(
                 document_id=request.document_id,
-                source_agency=Agency.DMV,  # Default
+                source_agency=None,
                 cross_references=[],
                 total_found=0,
             )
 
-        source_agency = Agency(source_doc.get("agency", "dmv"))
+        source_agency = Agency(source_doc["agency"])
         source_title = source_doc.get("title", "")
 
         # Extract keywords from source document
@@ -219,8 +219,8 @@ class CrossReferenceService:
                 RelationshipType.RELATED.value: 25,
             },
             "by_agency_pair": [
-                {"agencies": ["dmv", "dol"], "count": 25},
-                {"agencies": ["dol", "otda"], "count": 20},
-                {"agencies": ["doh", "ogs"], "count": 15},
+                {"agencies": ["dol", "esd"], "count": 25},
+                {"agencies": ["esd", "dshs"], "count": 20},
+                {"agencies": ["doh", "des"], "count": 15},
             ],
         }

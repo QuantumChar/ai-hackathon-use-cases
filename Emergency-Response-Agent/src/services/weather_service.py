@@ -6,7 +6,7 @@ from typing import Optional
 
 import requests
 
-from ..config import logger, Settings
+from ..config import Settings
 from ..models.emergency_models import WeatherCondition, WeatherRiskAssessment
 
 
@@ -30,13 +30,11 @@ class WeatherService:
         Returns:
             WeatherCondition with current weather data
         """
-        if self.settings.has_openweather_api and not self.settings.use_mock_services:
-            try:
-                return self._fetch_real_weather(lat, lon)
-            except Exception as e:
-                logger.warning(f"Failed to fetch real weather, using mock: {e}")
-
-        return self._generate_mock_weather_data(lat, lon)
+        if self.settings.use_mock_services:
+            return self._generate_mock_weather_data(lat, lon)
+        if not self.settings.has_openweather_api:
+            raise RuntimeError("Live weather is not configured; no simulated fallback is provided.")
+        return self._fetch_real_weather(lat, lon)
 
     def _fetch_real_weather(self, lat: float, lon: float) -> WeatherCondition:
         """Fetch weather from OpenWeatherMap API."""
@@ -65,7 +63,7 @@ class WeatherService:
 
     def _generate_mock_weather_data(self, lat: float, lon: float) -> WeatherCondition:
         """Generate realistic mock weather data."""
-        # NYC-based mock data with some randomization
+        # Fictional training data with randomization, not a forecast.
         conditions_options = [
             "clear sky",
             "partly cloudy",
@@ -97,6 +95,9 @@ class WeatherService:
         Returns:
             List of WeatherCondition objects
         """
+        if not self.settings.use_mock_services:
+            raise NotImplementedError("Live forecasts are not implemented.")
+
         # For mock, generate hourly forecasts
         forecasts = []
         base_weather = self._generate_mock_weather_data(lat, lon)

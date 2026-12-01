@@ -1,4 +1,4 @@
-"""Citation builder for LOADinG Act compliance."""
+"""Citation builder for the training knowledge hub."""
 
 import logging
 from datetime import datetime
@@ -13,15 +13,6 @@ logger = logging.getLogger("knowledge_hub")
 class CitationBuilder:
     """Build standardized citations for documents."""
 
-    # Agency base URLs for document links
-    AGENCY_BASE_URLS = {
-        Agency.DMV: "https://dmv.ny.gov/documents",
-        Agency.DOL: "https://dol.ny.gov/policies",
-        Agency.OTDA: "https://otda.ny.gov/resources",
-        Agency.DOH: "https://health.ny.gov/regulations",
-        Agency.OGS: "https://ogs.ny.gov/procurement",
-    }
-
     def __init__(self):
         """Initialize citation builder."""
         self.default_format = "chicago"
@@ -31,23 +22,18 @@ class CitationBuilder:
         document_id: str,
         title: str,
         agency: Agency,
-        publication_date: datetime,
-        version: str = "1.0",
+        publication_date: Optional[datetime],
+        version: Optional[str] = None,
         source_url: Optional[str] = None,
     ) -> DocumentCitation:
         """Build a citation for a document."""
-        # Generate URL if not provided
-        if not source_url:
-            base_url = self.AGENCY_BASE_URLS.get(agency, "https://ny.gov")
-            source_url = f"{base_url}/{document_id}"
-
         citation = DocumentCitation(
             document_id=document_id,
             title=title,
             agency=agency,
             publication_date=publication_date,
             version=version,
-            direct_url=source_url,
+            direct_url=source_url or "",
         )
 
         return citation
@@ -67,24 +53,17 @@ class CitationBuilder:
 
     def build_citation_from_search_hit(self, hit: dict) -> DocumentCitation:
         """Build a citation from an Azure AI Search hit."""
-        try:
-            agency = Agency(hit.get("agency", "dmv"))
-        except ValueError:
-            agency = Agency.DMV
+        agency = Agency(hit["agency"])
 
-        try:
-            pub_date = datetime.fromisoformat(
-                hit.get("publication_date", datetime.now().isoformat())
-            )
-        except ValueError:
-            pub_date = datetime.now()
+        date_text = hit.get("publication_date")
+        pub_date = datetime.fromisoformat(date_text) if date_text else None
 
         return self.build_citation(
             document_id=hit.get("id", ""),
             title=hit.get("title", "Untitled Document"),
             agency=agency,
             publication_date=pub_date,
-            version=hit.get("version", "1.0"),
+            version=hit.get("version"),
             source_url=hit.get("source_url"),
         )
 
@@ -107,38 +86,48 @@ class CitationBuilder:
 
     def _format_chicago(self, citation: DocumentCitation) -> str:
         """Format citation in Chicago style."""
+        date = citation.publication_date.strftime("%B %d, %Y") if citation.publication_date else "not provided"
+        version = f"Version {citation.version}" if citation.version else "Version not provided"
+        source = citation.direct_url or "Source URL not provided"
         return (
             f'{citation.agency.full_name}. "{citation.title}." '
-            f"Version {citation.version}. "
-            f"Published {citation.publication_date.strftime('%B %d, %Y')}. "
-            f"{citation.direct_url}"
+            f"{version}. "
+            f"Publication date: {date}. "
+            f"{source}"
         )
 
     def _format_apa(self, citation: DocumentCitation) -> str:
         """Format citation in APA style."""
+        year = citation.publication_date.strftime("%Y") if citation.publication_date else "n.d."
+        version = f"Version {citation.version}" if citation.version else "Version not provided"
+        source = citation.direct_url or "Source URL not provided"
         return (
             f"{citation.agency.full_name}. "
-            f"({citation.publication_date.strftime('%Y')}). "
+            f"({year}). "
             f"{citation.title} "
-            f"(Version {citation.version}). "
-            f"Retrieved from {citation.direct_url}"
+            f"({version}). "
+            f"Retrieved from {source}"
         )
 
     def _format_mla(self, citation: DocumentCitation) -> str:
         """Format citation in MLA style."""
+        date = citation.publication_date.strftime("%d %b. %Y") if citation.publication_date else "date not provided"
+        source = citation.direct_url or "Source URL not provided"
         return (
             f'"{citation.title}." '
             f"{citation.agency.full_name}, "
-            f"{citation.publication_date.strftime('%d %b. %Y')}, "
-            f"{citation.direct_url}."
+            f"{date}, "
+            f"{source}."
         )
 
     def _format_plain(self, citation: DocumentCitation) -> str:
         """Format citation in plain text."""
+        date = citation.publication_date.strftime("%Y-%m-%d") if citation.publication_date else "date not provided"
+        source = citation.direct_url or "Source URL not provided"
         return (
             f"{citation.title} - {citation.agency.full_name} "
-            f"({citation.publication_date.strftime('%Y-%m-%d')}) "
-            f"[{citation.direct_url}]"
+            f"({date}) "
+            f"[{source}]"
         )
 
     def build_citation_list(
@@ -163,7 +152,9 @@ class CitationBuilder:
             issues.append("Missing title")
         if not citation.direct_url:
             issues.append("Missing document URL")
-        if citation.publication_date > datetime.now():
+        if citation.publication_date is None:
+            issues.append("Missing publication date")
+        elif citation.publication_date > datetime.now():
             issues.append("Publication date is in the future")
 
         return issues

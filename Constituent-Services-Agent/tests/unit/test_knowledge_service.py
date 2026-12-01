@@ -33,10 +33,10 @@ class TestKnowledgeService:
         """Test search with agency filter."""
         # Load data first
         knowledge_service.load_all_agencies()
-        results = knowledge_service.search("license", agency=Agency.DMV)
-        # All results should be from DMV
+        results = knowledge_service.search("license", agency=Agency.DOL)
+        assert results
         for source in results:
-            assert source.agency == Agency.DMV
+            assert source.agency == Agency.DOL
 
     def test_search_with_limit(self, knowledge_service):
         """Test search respects limit parameter."""
@@ -51,9 +51,9 @@ class TestKnowledgeService:
     def test_get_sources_by_agency(self, knowledge_service):
         """Test filtering sources by agency."""
         knowledge_service.load_all_agencies()
-        sources = knowledge_service.get_sources_by_agency(Agency.DMV)
+        sources = knowledge_service.get_sources_by_agency(Agency.DOL)
         for source in sources:
-            assert source.agency == Agency.DMV
+            assert source.agency == Agency.DOL
 
     def test_get_locations(self, knowledge_service):
         """Test getting office locations."""
@@ -66,9 +66,9 @@ class TestKnowledgeService:
 
     def test_get_locations_by_agency(self, knowledge_service):
         """Test getting locations filtered by agency."""
-        locations = knowledge_service.get_locations(agency=Agency.DMV)
+        locations = knowledge_service.get_locations(agency=Agency.DOL)
         for loc in locations:
-            assert loc["agency"] == "DMV"
+            assert loc["agency"] == "DOL"
 
     def test_ensure_loaded_calls_load_once(self, knowledge_service):
         """Test that _ensure_loaded only loads once."""

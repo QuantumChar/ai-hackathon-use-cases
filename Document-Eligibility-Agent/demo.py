@@ -21,7 +21,7 @@ async def main():
     """Run the demo."""
     print("=" * 60)
     print("Document Eligibility Agent - Demo")
-    print("NY State AI Hackathon")
+    print("Washington State training simulation - no eligibility decisions")
     print("=" * 60)
     print()
 
@@ -117,7 +117,7 @@ async def main():
             extractions=extractions,
             case_data={
                 "applicant_name": "John Doe",
-                "address": "123 Main St, Albany, NY 12207",
+                "address": "Fictional Example City, WA",
             },
         )
 

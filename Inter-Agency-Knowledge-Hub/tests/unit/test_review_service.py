@@ -21,8 +21,8 @@ def user():
     """Create test user."""
     return UserPermissions.from_groups(
         user_id="test-001",
-        email="test@agency.ny.gov",
-        groups=["DMV_Staff"],
+        email="test@example.org",
+        groups=["DOL_Staff"],
     )
 
 
@@ -32,7 +32,7 @@ def mock_response():
     return SearchResponse(
         query="test query",
         results=[],
-        agencies_searched=[Agency.DMV],
+        agencies_searched=[Agency.DOL],
     )
 
 
@@ -43,7 +43,7 @@ class TestReviewService:
         """Test that multi-agency queries trigger flagging."""
         query = SearchQuery(
             query="test query",
-            agencies=[Agency.DMV, Agency.DOL, Agency.DOH, Agency.OTDA],
+            agencies=[Agency.DOL, Agency.ESD, Agency.DOH, Agency.DSHS],
         )
 
         should_flag, criteria = review_service.should_flag_query(
@@ -106,13 +106,13 @@ class TestReviewService:
         low_conf_result = SearchResult(
             document_id="doc-001",
             title="Test Doc",
-            agency=Agency.DMV,
+            agency=Agency.DOL,
             relevance_score=0.3,  # Low confidence
             publication_date=datetime.now(),
             citation=DocumentCitation(
                 document_id="doc-001",
                 title="Test Doc",
-                agency=Agency.DMV,
+                agency=Agency.DOL,
                 publication_date=datetime.now(),
                 direct_url="/docs/001",
             ),
@@ -121,7 +121,7 @@ class TestReviewService:
         response = SearchResponse(
             query="obscure query",
             results=[low_conf_result],
-            agencies_searched=[Agency.DMV],
+            agencies_searched=[Agency.DOL],
         )
 
         query = SearchQuery(query="obscure query")

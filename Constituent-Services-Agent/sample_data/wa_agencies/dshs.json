@@ -1,0 +1,14 @@
+{
+  "agency": "DSHS",
+  "name": "Washington Department of Social and Health Services",
+  "website": "https://www.dshs.wa.gov",
+  "documents": [
+    {
+      "title": "Basic Food Benefits",
+      "url": "https://www.dshs.wa.gov/family-food-and-housing-services/food-assistance/basic-food-benefits",
+      "summary": "Official Washington Basic Food (SNAP) information.",
+      "content": "Washington Basic Food is SNAP food assistance. Consult DSHS for current program information and application options.",
+      "type": "webpage"
+    }
+  ]
+}

@@ -37,23 +37,24 @@ class SearchResult(BaseModel):
     agency: Agency = Field(..., description="Source agency")
     relevance_score: float = Field(..., ge=0, le=1, description="Relevance score")
     snippet: str = Field(default="", description="Highlighted text snippet")
-    publication_date: datetime = Field(..., description="Document publication date")
+    publication_date: Optional[datetime] = Field(default=None, description="Document publication date, if known")
     document_type: str = Field(default="policy", description="Type of document")
     citation: DocumentCitation = Field(..., description="Full citation metadata")
 
     @classmethod
     def from_search_hit(cls, hit: dict, score: float) -> "SearchResult":
         """Create SearchResult from Azure AI Search hit."""
-        agency = Agency(hit.get("agency", "dmv"))
-        pub_date = datetime.fromisoformat(hit.get("publication_date", datetime.now().isoformat()))
+        agency = Agency(hit["agency"])
+        date_text = hit.get("publication_date")
+        pub_date = datetime.fromisoformat(date_text) if date_text else None
 
         citation = DocumentCitation(
             document_id=hit.get("id", ""),
             title=hit.get("title", ""),
             agency=agency,
             publication_date=pub_date,
-            version=hit.get("version", "1.0"),
-            direct_url=hit.get("source_url", f"/api/v1/documents/{hit.get('id', '')}"),
+            version=hit.get("version"),
+            direct_url=hit.get("source_url") or "",
         )
 
         return cls(

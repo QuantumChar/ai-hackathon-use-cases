@@ -24,97 +24,96 @@ public class SearchService : ISearchService
         new()
         {
             Id = "doc-001",
-            Title = "How to Get a Parking Permit",
-            Content = "To obtain a parking permit in NYC, you need to provide proof of residency, vehicle registration, and a valid driver's license. Visit your local DMV office or apply online at nyc.gov/parking. Permits are valid for one year and must be renewed annually.",
-            Summary = "Guide to obtaining NYC parking permits",
+            Title = "Renew a Washington driver license",
+            Content = "Consult the Washington Department of Licensing for current driver license renewal options and requirements.",
+            Summary = "Washington driver license renewal information",
             Category = "Transportation",
-            SubCategory = "Parking",
-            Tags = ["parking", "permit", "DMV", "vehicle"],
-            Url = "https://www.nyc.gov/parking-permit",
+            SubCategory = "Driver Licensing",
+            Tags = ["driver", "license", "renewal", "DOL"],
+            Url = "https://dol.wa.gov/driver-licenses-and-permits/renew-or-replace-driver-license/renew-driver-license",
             Status = DocumentStatus.Active
         },
         new()
         {
             Id = "doc-002",
-            Title = "Business License Application Process",
-            Content = "Starting a business in NYC requires obtaining the appropriate licenses and permits. The type of license depends on your business activity. Common licenses include General Vendor License, Food Service Establishment Permit, and Home Occupation Permit. Apply through NYC Business Express portal.",
-            Summary = "Step-by-step guide to business licensing",
+            Title = "Washington business licensing",
+            Content = "Consult the Washington Department of Revenue for current business license application guidance. Local requirements can vary.",
+            Summary = "Washington business license information",
             Category = "Business",
             SubCategory = "Licensing",
             Tags = ["business", "license", "permit", "startup"],
-            Url = "https://www.nyc.gov/business-license",
+            Url = "https://dor.wa.gov/open-business/apply-business-license",
             Status = DocumentStatus.Active
         },
         new()
         {
             Id = "doc-003",
-            Title = "Affordable Housing Programs",
-            Content = "NYC offers several affordable housing programs including Section 8 vouchers, NYC Housing Connect lottery, and Mitchell-Lama housing. Eligibility is based on household income and size. Apply through Housing Connect at housingconnect.nyc.gov.",
-            Summary = "Overview of affordable housing options",
+            Title = "Washington housing information",
+            Content = "Consult the Washington Department of Commerce for housing resources. Local programs and requirements vary.",
+            Summary = "Washington housing resources",
             Category = "Housing",
             SubCategory = "Affordable Housing",
-            Tags = ["housing", "affordable", "section 8", "lottery"],
-            Url = "https://www.nyc.gov/affordable-housing",
+            Tags = ["housing", "affordable", "assistance"],
+            Url = "https://www.commerce.wa.gov/housing/",
             Status = DocumentStatus.Active
         },
         new()
         {
             Id = "doc-004",
-            Title = "Public School Enrollment",
-            Content = "NYC public school enrollment varies by grade level. Pre-K and Kindergarten have specific application periods through MySchools.nyc. Middle and high school applications also go through MySchools. Zoned schools accept students based on residence.",
-            Summary = "Guide to enrolling in NYC public schools",
-            Category = "Education",
-            SubCategory = "K-12",
-            Tags = ["school", "enrollment", "education", "MySchools"],
-            Url = "https://www.schools.nyc.gov/enrollment",
+            Title = "Washington Basic Food",
+            Content = "Consult DSHS for current Basic Food program and application information.",
+            Summary = "Washington Basic Food information",
+            Category = "Benefits",
+            SubCategory = "Food Assistance",
+            Tags = ["food", "Basic Food", "SNAP", "benefits"],
+            Url = "https://www.dshs.wa.gov/family-food-and-housing-services/food-assistance/basic-food-benefits",
             Status = DocumentStatus.Active
         },
         new()
         {
             Id = "doc-005",
-            Title = "Health Insurance Enrollment",
-            Content = "New Yorkers can enroll in health insurance through NY State of Health marketplace. Enrollment periods typically run November through January. Medicaid and Child Health Plus have year-round enrollment. Financial assistance is available based on income.",
-            Summary = "Health insurance options and enrollment info",
+            Title = "Washington Apple Health",
+            Content = "Consult the Washington Health Care Authority for current Apple Health application and renewal information.",
+            Summary = "Washington Apple Health information",
             Category = "Health",
             SubCategory = "Insurance",
             Tags = ["health", "insurance", "medicaid", "enrollment"],
-            Url = "https://nystateofhealth.ny.gov",
+            Url = "https://www.hca.wa.gov/free-or-low-cost-health-care/apply-or-renew-coverage",
             Status = DocumentStatus.Active
         },
         new()
         {
             Id = "doc-006",
-            Title = "Property Tax Payment Options",
-            Content = "NYC property taxes can be paid online, by mail, or in person. The Department of Finance offers payment plans for those who qualify. Property tax bills are issued quarterly for most properties. Exemptions are available for seniors, veterans, and disabled individuals.",
-            Summary = "How to pay NYC property taxes",
-            Category = "Finance",
-            SubCategory = "Taxes",
-            Tags = ["property tax", "payment", "exemption", "finance"],
-            Url = "https://www.nyc.gov/finance/property-tax",
+            Title = "Washington unemployment benefits",
+            Content = "Consult the Washington Employment Security Department for current unemployment benefits application guidance.",
+            Summary = "Washington unemployment benefits information",
+            Category = "Benefits",
+            SubCategory = "Employment",
+            Tags = ["unemployment", "employment", "benefits", "ESD"],
+            Url = "https://esd.wa.gov/get-financial-help/unemployment-benefits/applying-unemployment-benefits",
             Status = DocumentStatus.Active
         },
         new()
         {
             Id = "doc-007",
-            Title = "Subway and Bus Fare Information",
-            Content = "The MTA operates NYC's subway and bus system. A single ride costs $2.90 with OMNY or MetroCard. Weekly unlimited passes cost $34 and monthly passes cost $132. Reduced fare is available for seniors, people with disabilities, and eligible Medicare recipients.",
-            Summary = "NYC transit fares and passes",
-            Category = "Transportation",
-            SubCategory = "Public Transit",
-            Tags = ["subway", "bus", "MTA", "fare", "MetroCard", "OMNY"],
-            Url = "https://new.mta.info/fares",
+            Title = "Washington emergency alerts",
+            Content = "For official alert information, consult Washington Emergency Management. This training prototype is not an emergency service.",
+            Summary = "Washington emergency alert information",
+            Category = "Safety",
+            SubCategory = "Alerts",
+            Tags = ["emergency", "alerts", "safety"],
+            Url = "https://mil.wa.gov/alerts",
             Status = DocumentStatus.Active
         },
         new()
         {
             Id = "doc-008",
-            Title = "Building Permit Requirements",
-            Content = "Most construction work in NYC requires a permit from the Department of Buildings. This includes alterations, new construction, and demolition. Permits ensure work meets NYC Building Code. Apply through DOB NOW or visit a Borough Office.",
-            Summary = "When and how to get building permits",
-            Category = "Housing",
-            SubCategory = "Construction",
-            Tags = ["building", "permit", "construction", "DOB"],
-            Url = "https://www.nyc.gov/buildings",
+            Title = "Local parking permit questions",
+            Content = "Parking rules may vary by location. Consult the relevant city or county's official website for current information.",
+            Summary = "Parking information depends on local rules",
+            Category = "Transportation",
+            SubCategory = "Parking",
+            Tags = ["parking", "permit", "local"],
             Status = DocumentStatus.Active
         }
     ];
@@ -249,16 +248,17 @@ public class SearchService : ISearchService
 
     public async Task<List<Document>> GetRecentDocumentsAsync(int days = 30, int top = 10, CancellationToken cancellationToken = default)
     {
+        var cutoffDate = DateTimeOffset.UtcNow.AddDays(-days);
         if (_useMock)
         {
             await Task.Delay(10, cancellationToken);
             return MockDocuments
+                .Where(d => d.LastUpdated.HasValue && d.LastUpdated.Value >= cutoffDate)
                 .OrderByDescending(d => d.LastUpdated)
                 .Take(top)
                 .ToList();
         }
 
-        var cutoffDate = DateTimeOffset.UtcNow.AddDays(-days);
         var options = new SearchOptions
         {
             Size = top,

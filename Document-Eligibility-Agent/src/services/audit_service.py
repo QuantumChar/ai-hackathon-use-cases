@@ -1,4 +1,4 @@
-"""Audit service for LOADinG Act compliance logging."""
+"""Illustrative audit service; not a compliance determination."""
 
 import logging
 from abc import ABC, abstractmethod
@@ -144,7 +144,7 @@ class CosmosAuditService(AuditService):
                 self._container = database.create_container_if_not_exists(
                     id=self._container_name,
                     partition_key=PartitionKey(path="/document_id"),
-                    # 7-year TTL for compliance (in seconds)
+                    # Example TTL for the training mock, not a retention policy.
                     default_ttl=7 * 365 * 24 * 60 * 60,
                 )
             except ImportError:

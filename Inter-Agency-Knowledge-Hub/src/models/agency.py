@@ -28,19 +28,21 @@ class AgencySource(BaseModel):
     def from_agency(cls, agency: Agency) -> "AgencySource":
         """Create AgencySource from Agency enum."""
         base_urls = {
-            Agency.DMV: "https://dmv.ny.gov",
-            Agency.DOL: "https://dol.ny.gov",
-            Agency.OTDA: "https://otda.ny.gov",
-            Agency.DOH: "https://health.ny.gov",
-            Agency.OGS: "https://ogs.ny.gov",
+            Agency.DOL: "https://dol.wa.gov",
+            Agency.ESD: "https://esd.wa.gov",
+            Agency.DSHS: "https://www.dshs.wa.gov",
+            Agency.HCA: "https://www.hca.wa.gov",
+            Agency.DOH: "https://doh.wa.gov",
+            Agency.DES: "https://des.wa.gov",
         }
 
         descriptions = {
-            Agency.DMV: "Vehicle registration, driver licensing, and road safety policies",
-            Agency.DOL: "Employment, unemployment insurance, and workplace safety policies",
-            Agency.OTDA: "Public assistance, disability benefits, and social services policies",
+            Agency.DOL: "Driver licensing and vehicle services",
+            Agency.ESD: "Unemployment benefits and employment services",
+            Agency.DSHS: "Food assistance and social services",
+            Agency.HCA: "Apple Health and health coverage",
             Agency.DOH: "Public health, healthcare facilities, and medical policies",
-            Agency.OGS: "Procurement, facilities management, and administrative policies",
+            Agency.DES: "Enterprise services and procurement",
         }
 
         return cls(

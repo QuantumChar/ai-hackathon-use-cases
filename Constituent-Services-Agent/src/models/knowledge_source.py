@@ -59,10 +59,10 @@ class KnowledgeSource(BaseModel):
         "json_schema_extra": {
             "example": {
                 "id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
-                "agency": "OTDA",
-                "title": "SNAP Benefits Application Guide",
-                "content": "To apply for SNAP benefits in New York State...",
-                "url": "https://otda.ny.gov/programs/snap/apply.asp",
+                "agency": "DSHS",
+                "title": "Basic Food Benefits",
+                "content": "Consult DSHS for current Basic Food information.",
+                "url": "https://www.dshs.wa.gov/family-food-and-housing-services/food-assistance/basic-food-benefits",
                 "document_type": "guide",
                 "last_updated": "2026-01-01T00:00:00Z",
                 "indexing_status": "indexed",
@@ -120,11 +120,11 @@ class Citation(BaseModel):
                 "id": "8a6e0804-2bd0-4672-b79d-d97027f9071a",
                 "message_id": "550e8400-e29b-41d4-a716-446655440000",
                 "source_id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
-                "quote": "To apply for SNAP, you must complete an application form...",
+                "quote": "",
                 "relevance_score": 0.92,
-                "title": "SNAP Benefits Application Guide",
-                "agency": "OTDA",
-                "url": "https://otda.ny.gov/programs/snap/apply.asp",
+                "title": "Basic Food Benefits",
+                "agency": "DSHS",
+                "url": "https://www.dshs.wa.gov/family-food-and-housing-services/food-assistance/basic-food-benefits",
             }
         }
     }

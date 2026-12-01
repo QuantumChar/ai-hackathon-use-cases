@@ -1,4 +1,4 @@
-# NYC Citizen Assistant - Query Models
+# Washington training assistant - query models
 
 from dataclasses import dataclass
 from typing import Optional, List, Dict, Any
@@ -90,7 +90,7 @@ class CitizenQuery:
             return QueryType.PERMITS
         
         # Park keywords
-        park_keywords = ['park', 'playground', 'recreation', 'hours', 'central park', 'prospect park']
+        park_keywords = ['park', 'playground', 'recreation', 'hours']
         if any(keyword in message_lower for keyword in park_keywords):
             return QueryType.PARK_INFO
         
@@ -114,7 +114,7 @@ class CitizenQuery:
         """Extract address from the query message."""
         import re
         
-        # Simple regex patterns for NYC addresses
+        # Simple illustrative address patterns
         patterns = [
             r'\b\d+\s+[\w\s]+(?:street|st|avenue|ave|road|rd|boulevard|blvd|place|pl|drive|dr)\b',
             r'\b\d+\s+\w+\s+\w+\b'  # Simple pattern like "123 Main Street"

@@ -30,7 +30,7 @@ def print_section(text: str):
 def run_demo():
     """Run the interactive demonstration."""
     print_header("Policy Compliance Checker - Demo")
-    print("NY State AI Hackathon")
+    print("Washington State training simulation - not a compliance determination")
 
     # Initialize components
     settings = Settings()
@@ -83,7 +83,7 @@ Employees must use strong passwords with minimum 12 characters.
 Passwords must be rotated every 90 days.
 
 ## Data Retention
-Employee records are retained for 7 years after termination per legal requirements.
+Example retention: consult your agency's approved records schedule.
 
 ## Harassment Policy
 The company maintains a zero-tolerance harassment policy.
@@ -124,12 +124,10 @@ The termination process includes HR review and exit interview.
     # Run analysis
     report = engine.analyze(document)
 
-    print(f"\nCompliance Score: {report.summary.compliance_score:.1f}%")
+    print(f"\nTraining pattern score: {report.summary.compliance_score:.1f}%")
+    print("Scores and matches are illustrative, not compliance findings.")
 
-    score_status = "GOOD" if report.summary.compliance_score >= 80 else "NEEDS WORK"
-    print(f"Status: {score_status}")
-
-    print(f"\nViolations Found: {report.summary.violations.total}")
+    print(f"\nPattern matches: {report.summary.violations.total}")
     print(f"  Critical: {report.summary.violations.critical}")
     print(f"  High: {report.summary.violations.high}")
     print(f"  Medium: {report.summary.violations.medium}")
@@ -137,7 +135,7 @@ The termination process includes HR review and exit interview.
 
     # Show some violations
     if report.violations:
-        print("\nSample Violations:")
+        print("\nSample Pattern Matches:")
         for v in report.violations[:3]:
             print(f"\n  [{v.severity.upper()}] {v.rule_name}")
             print(f"    Match: \"{v.matched_text[:40]}...\"")
@@ -176,27 +174,15 @@ The termination process includes HR review and exit interview.
     # Demo 5: Rule Categories
     print_section("Demo 5: Rule Categories Summary")
 
-    print("\nCompliance coverage by category:")
+    print("\nTraining rules by category:")
     for cat in RuleCategory:
         rules = engine.list_rules(category=cat)
         print(f"  {cat.value.replace('_', ' ').title():25} {len(rules):3} rules")
 
     # Summary
     print_header("DEMO COMPLETE")
-    print("\nThe Policy Compliance Checker can:")
-    print("  1. Parse PDF, DOCX, Markdown, and text documents")
-    print("  2. Apply built-in compliance rules across 5 categories")
-    print("  3. Create custom rules with regex patterns")
-    print("  4. Generate compliance scores (0-100)")
-    print("  5. Provide actionable recommendations")
-    print("  6. Export reports in JSON and HTML formats")
-
-    print("\nTo analyze your own documents:")
-    print("  python src/main.py your_policy.pdf")
-
-    print("\nTo run the API server:")
-    print("  python src/main.py --api")
-    print("\nAPI will be available at http://localhost:5000/api/v1")
+    print("\nThis demo applies illustrative rules to fictional text.")
+    print("Use only public or fictional data; review results with a qualified person.")
 
 
 def main():

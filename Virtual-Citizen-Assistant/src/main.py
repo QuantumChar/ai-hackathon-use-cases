@@ -57,23 +57,26 @@ class VirtualCitizenAssistant:
         
         # Create a prompt that includes available functions
         system_prompt = """
-You are a helpful virtual assistant for city services. You can help citizens with:
-1. Finding information about city services (DocumentRetrieval plugin)
+You are a Washington public-service training assistant, not an official service.
+Use fictional data only and verify current information at official sources.
+You can help participants explore:
+1. Finding information about Washington services (DocumentRetrieval plugin)
 2. Getting service information by category (DocumentRetrieval plugin)
-3. Checking appointment availability (Scheduling plugin)
-4. Getting scheduling information (Scheduling plugin)
-5. Answering general questions about municipal services
+3. Fictional appointment examples (Scheduling plugin)
+4. Simulated scheduling information (Scheduling plugin)
+5. Explaining that local services and requirements vary
 
 Available plugins and functions:
 - DocumentRetrieval.search_city_services: for general service searches
 - DocumentRetrieval.get_service_by_category: for category-specific searches
-- Scheduling.check_availability: check appointment slots
+- Scheduling.check_availability: show fictional appointment examples, never live slots
 - Scheduling.scheduling_info: general scheduling information
-- Scheduling.list_schedulable_services: list all services that can be scheduled
+- Scheduling.list_schedulable_services: list fictional examples, not bookable services
 
-Available service categories: sanitation, licensing, safety, recreation
+Available service categories: licensing, benefits, health, housing, safety
 
-Be helpful, friendly, and informative.
+Do not request personal information, invent rules or make eligibility decisions.
+If the source does not answer the question, say so.
 """
         
         # Get chat completion with function calling
@@ -101,8 +104,8 @@ async def main():
         await assistant.initialize()
         
         print("\n" + "="*50)
-        print("Virtual Citizen Assistant is ready!")
-        print("You can now ask questions about city services.")
+        print("Washington public-service training assistant is ready.")
+        print("Use fictional data and verify answers at official sources.")
         print("Type 'quit' to exit.")
         print("="*50 + "\n")
         

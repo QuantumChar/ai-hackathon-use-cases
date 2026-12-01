@@ -287,6 +287,6 @@ class ReviewService:
         return ReviewPendingResponse(
             review_id=str(flag.id),
             message="Your query has been flagged for review due to: " + flag.flag_reason,
-            estimated_review_time="24 hours",
-            contact_email="knowledge-hub-support@oti.ny.gov",
+            estimated_review_time="Not applicable - simulation only",
+            contact_email="",
         )

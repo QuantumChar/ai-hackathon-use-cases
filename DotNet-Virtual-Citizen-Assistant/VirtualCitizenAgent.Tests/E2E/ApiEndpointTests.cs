@@ -43,10 +43,20 @@ public class ApiEndpointTests : IClassFixture<WebApplicationFactory<Program>>
     }
 
     [Fact]
+    public async Task DocumentPage_IdentifiesUnknownSourceUpdateDate()
+    {
+        var response = await _client.GetAsync("/documents/doc-001");
+
+        response.StatusCode.Should().Be(HttpStatusCode.OK);
+        var content = await response.Content.ReadAsStringAsync();
+        content.Should().Contain("Source update date not provided");
+    }
+
+    [Fact]
     public async Task ChatEndpoint_WithValidMessage_ReturnsOk()
     {
         // Arrange
-        var chatRequest = new { message = "What services does NYC offer?" };
+        var chatRequest = new { message = "What Washington services are in the training data?" };
 
         // Act
         var response = await _client.PostAsJsonAsync("/api/chat", chatRequest);

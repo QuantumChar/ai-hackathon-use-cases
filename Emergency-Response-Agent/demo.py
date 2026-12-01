@@ -33,7 +33,8 @@ def print_section(text: str):
 async def run_demo():
     """Run the interactive demonstration."""
     print_header("Emergency Response Planning Agent - Demo")
-    print("NY State AI Hackathon")
+    print("Washington training simulation: fictional data; NOT for emergency response.")
+    print("For official alerts, consult https://mil.wa.gov/alerts")
 
     # Initialize components
     settings = Settings()
@@ -46,21 +47,21 @@ async def run_demo():
 
     print("\n[OK] Components initialized")
 
-    # Demo 1: Hurricane Scenario
-    print_section("Demo 1: Hurricane Scenario")
+    # Demo 1: Fictional earthquake scenario
+    print_section("Demo 1: Fictional Earthquake Scenario")
 
     scenario = EmergencyScenario(
-        incident_type=EmergencyType.HURRICANE,
+        incident_type=EmergencyType.EARTHQUAKE,
         severity_level=SeverityLevel.SEVERE,
-        location="Manhattan, NYC",
-        coordinates=(40.7128, -74.0060),
+        location="Fictional Washington training community",
+        coordinates=(47.0, -120.0),
         affected_area_radius=10.0,
         estimated_population_affected=500000,
         duration_hours=72,
-        description="Category 4 Hurricane approaching NYC metropolitan area",
+        description="Fictional earthquake exercise; not an actual incident",
     )
 
-    print(f"Creating scenario: Category 4 Hurricane - Manhattan")
+    print("Creating a fictional earthquake training scenario")
     print(f"  Type: {scenario.incident_type.value}")
     print(f"  Severity: {scenario.severity_level.value} (Severe)")
     print(f"  Population: {scenario.estimated_population_affected:,}")
@@ -91,8 +92,8 @@ async def run_demo():
     # Demo 2: Weather Integration
     print_section("Demo 2: Weather Integration")
 
-    lat, lon = 40.7128, -74.0060
-    print(f"Fetching weather for NYC ({lat}, {lon})...")
+    lat, lon = 47.0, -120.0
+    print("Generating fictional weather (not a live forecast)...")
 
     weather = weather_service.get_current_conditions(lat, lon)
     print(f"  Temperature: {weather.temperature_f:.0f}°F")
@@ -116,7 +117,7 @@ async def run_demo():
     print_section("Demo 3: Evacuation Planning")
 
     routes = traffic_service.optimize_evacuation_routes("zone_a")
-    print("Zone A Evacuation Routes:")
+    print("Fictional training routes (not evacuation directions):")
     for route in routes[:3]:
         status_icon = "[OK]" if route.current_status == "available" else "[!]"
         print(f"  {status_icon} {route.name}")
@@ -133,14 +134,14 @@ async def run_demo():
     print(f"  Can Evacuate in 12 hours: {can_evac}")
 
     # Demo 4: Historical Analysis
-    print_section("Demo 4: Historical Analysis")
+    print_section("Demo 4: Fictional Scenario Search")
 
     incidents = search_service.search_historical_incidents(
-        incident_type="hurricane",
+        incident_type="earthquake",
         limit=3
     )
 
-    print(f"Found {len(incidents)} historical hurricane incidents:")
+    print(f"Found {len(incidents)} fictional earthquake scenarios:")
     for incident in incidents:
         print(f"\n  [{incident.id}] {incident.date.strftime('%Y-%m-%d')}")
         print(f"    Location: {incident.location}")
@@ -161,12 +162,10 @@ async def run_demo():
     # Summary
     print_header("DEMO COMPLETE")
     print("\nThe Emergency Response Agent can:")
-    print("  1. Create and analyze emergency scenarios")
-    print("  2. Generate comprehensive response plans")
-    print("  3. Integrate real-time weather data")
-    print("  4. Plan evacuation routes with capacity analysis")
-    print("  5. Learn from historical incidents")
-    print("  6. Coordinate multi-agency responses")
+    print("  1. Explore fictional scenarios and simulated outputs")
+    print("  2. Inspect sample coordination, weather and routing code")
+    print("  3. Practice reviewing assumptions with agency experts")
+    print("All numbers, routes and recommendations are illustrative only.")
 
     print("\nTo run the API server:")
     print("  python -m src.main")
