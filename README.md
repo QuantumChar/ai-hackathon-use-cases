@@ -1,3 +1,20 @@
+# Washington State hackathon: start here
+
+This fork of [Sean Gayle's AI hackathon use cases](https://github.com/msftsean/ai-hackathon-use-cases)
+adds a Washington-focused Copilot exercise. Start with the
+[WA State exercise](WA-STATE-LAB.md). It adapts the mock driver's-license
+example in the Constituent Services Agent; **the other examples and documentation
+remain the original New York material**.
+
+This is a training prototype, not a public service or eligibility system.
+Use fictional information only. The original material below includes claims about
+production readiness, accessibility and New York legal compliance; those claims
+have not been independently verified and do not establish Washington compliance.
+Do not deploy the examples for real users without independent security, privacy,
+accessibility, legal and operational review.
+
+---
+
 # 🏛️AI Hackathon Accelerators for Government Services
 
 [![Accelerators](https://img.shields.io/badge/Accelerators-7-blue.svg)](#-the-7-ai-accelerators)

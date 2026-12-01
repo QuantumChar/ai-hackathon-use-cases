@@ -171,6 +171,16 @@ class TestMockFoundryIQKnowledgeBase:
         assert response.confidence > 0.5
 
     @pytest.mark.asyncio
+    async def test_washington_license_question_without_dmv_keyword(self, mock_kb):
+        response = await mock_kb.query("How do I renew my driver's license?")
+
+        assert "Washington" in response.answer
+        assert response.citations[0].url == (
+            "https://dol.wa.gov/driver-licenses-and-permits/"
+            "renew-or-replace-driver-license/renew-driver-license"
+        )
+
+    @pytest.mark.asyncio
     async def test_query_unemployment(self, mock_kb):
         """Test unemployment query response."""
         response = await mock_kb.query("How do I file for unemployment?")

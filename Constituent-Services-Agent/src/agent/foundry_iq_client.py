@@ -109,25 +109,17 @@ class MockFoundryIQKnowledgeBase(BaseFoundryIQKnowledgeBase):
         },
         "dmv": {
             "answer": (
-                "To renew your driver's license in New York State:\n\n"
-                "**Online Renewal** (Recommended):\n"
-                "1. Visit dmv.ny.gov\n"
-                "2. Sign in to your MyDMV account\n"
-                "3. Follow the renewal prompts\n"
-                "4. Pay the $64.50 renewal fee\n\n"
-                "**In-Person Renewal**:\n"
-                "1. Visit a DMV office\n"
-                "2. Bring your current license\n"
-                "3. Complete the vision test\n"
-                "4. Pay the renewal fee\n\n"
-                "**Important**: You can renew up to 1 year before expiration."
+                "For Washington driver's license renewal, start with the "
+                "Washington State Department of Licensing's official guidance. "
+                "Check the current requirements and available renewal options "
+                "there; this training example cannot determine your eligibility."
             ),
             "citations": [
                 {
-                    "title": "Driver License Renewal",
-                    "agency": "DMV",
-                    "url": "https://dmv.ny.gov/driver-license/renew-driver-license",
-                    "quote": "Renew online at dmv.ny.gov or visit a DMV office in person.",
+                    "title": "Renew driver license",
+                    "agency": "Washington Department of Licensing",
+                    "url": "https://dol.wa.gov/driver-licenses-and-permits/renew-or-replace-driver-license/renew-driver-license",
+                    "quote": "",
                     "relevance": 0.94,
                 },
             ],
@@ -223,7 +215,11 @@ class MockFoundryIQKnowledgeBase(BaseFoundryIQKnowledgeBase):
 
         # Find matching response
         response_data = None
+        if "driver" in question_lower and "license" in question_lower:
+            response_data = self.MOCK_RESPONSES["dmv"]
         for keyword, data in self.MOCK_RESPONSES.items():
+            if response_data is not None:
+                break
             if keyword in question_lower:
                 response_data = data
                 break
