@@ -1,8 +1,7 @@
 # Washington public-service modernization exercises
 
 Practice using GitHub Copilot to understand, improve, and test a public-service
-prototype. This repository adapts [Sean Gayle's AI Hackathon Use Cases](https://github.com/msftsean/ai-hackathon-use-cases)
-for Washington State. The scenarios can also be adapted for other states by
+prototype. These scenarios can also be adapted for other states by
 checking their official sources and replacing the Washington examples.
 
 **Start with [the shared lab guide](WA-STATE-LAB.md)**, then choose one path:
@@ -40,9 +39,3 @@ project is needed for the core exercise.
   path. It is not the .NET upgrade starter in the main workshop.
 - Live Azure integrations and a timed junior-developer rehearsal have not
   been validated for this adaptation.
-
-The nested [`ai-hackathon-use-cases/`](ai-hackathon-use-cases/README.md) copy,
-[`specs/`](specs/README.md), and other marked historical materials retain
-upstream New York content. They are preserved for attribution and context, not
-the current Washington walkthrough. See the [original repository](https://github.com/msftsean/ai-hackathon-use-cases)
-for its authorship; public visibility alone is not a license grant.
