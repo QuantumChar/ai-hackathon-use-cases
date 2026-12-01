@@ -1,10 +1,10 @@
 """Document model representing a submitted document with metadata and status tracking."""
 
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Optional
 from uuid import UUID, uuid4
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 from . import DocumentPriority, DocumentSource, DocumentStatus, DocumentType, ValidationStatus
 
@@ -42,7 +42,7 @@ class Document(BaseModel):
 
     # Timestamps
     uploaded_at: datetime = Field(
-        default_factory=datetime.utcnow, description="When document was received"
+        default_factory=lambda: datetime.now(timezone.utc).replace(tzinfo=None), description="When document was received"
     )
     processed_at: Optional[datetime] = Field(
         default=None, description="When extraction completed"
@@ -76,13 +76,7 @@ class Document(BaseModel):
     )
     notes: Optional[str] = Field(default=None, description="Worker notes")
 
-    class Config:
-        """Pydantic configuration."""
-        from_attributes = True
-        json_encoders = {
-            datetime: lambda v: v.isoformat(),
-            UUID: lambda v: str(v),
-        }
+    model_config = ConfigDict(from_attributes=True)
 
     def to_dict(self) -> dict:
         """Convert to dictionary for API responses."""
@@ -92,17 +86,17 @@ class Document(BaseModel):
         """Update document status with timestamp tracking."""
         self.status = new_status
         if new_status == DocumentStatus.EXTRACTED:
-            self.processed_at = datetime.utcnow()
+            self.processed_at = datetime.now(timezone.utc).replace(tzinfo=None)
 
     def assign_to(self, worker_id: str) -> None:
         """Assign document to a worker for review."""
         self.assigned_to = worker_id
-        self.assigned_at = datetime.utcnow()
+        self.assigned_at = datetime.now(timezone.utc).replace(tzinfo=None)
 
     def mark_reviewed(self, reviewer_id: str, approved: bool, notes: Optional[str] = None) -> None:
         """Mark document as reviewed."""
         self.reviewed_by = reviewer_id
-        self.reviewed_at = datetime.utcnow()
+        self.reviewed_at = datetime.now(timezone.utc).replace(tzinfo=None)
         self.status = DocumentStatus.APPROVED if approved else DocumentStatus.REJECTED
         if notes:
             self.notes = notes

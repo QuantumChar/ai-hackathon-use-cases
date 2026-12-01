@@ -5,7 +5,7 @@ Implements REST endpoints per contracts/api.yaml specification.
 """
 
 import logging
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Optional
 from uuid import uuid4
 
@@ -60,7 +60,7 @@ def health_check():
     return jsonify({
         "status": status,
         "version": settings.app_version,
-        "timestamp": datetime.utcnow().isoformat() + "Z",
+        "timestamp": datetime.now(timezone.utc).replace(tzinfo=None).isoformat() + "Z",
         "dependencies": dependencies,
     })
 
@@ -123,8 +123,8 @@ async def send_message():
             "session_id": session_id,
             "status": "active",
             "language": requested_language or "en",
-            "created_at": datetime.utcnow().isoformat() + "Z",
-            "updated_at": datetime.utcnow().isoformat() + "Z",
+            "created_at": datetime.now(timezone.utc).replace(tzinfo=None).isoformat() + "Z",
+            "updated_at": datetime.now(timezone.utc).replace(tzinfo=None).isoformat() + "Z",
             "messages": [],
         }
 
@@ -136,12 +136,12 @@ async def send_message():
         "id": user_message_id,
         "role": "user",
         "content": message,
-        "timestamp": datetime.utcnow().isoformat() + "Z",
+        "timestamp": datetime.now(timezone.utc).replace(tzinfo=None).isoformat() + "Z",
     })
 
     # Query knowledge base
     knowledge_base = get_knowledge_base()
-    start_time = datetime.utcnow()
+    start_time = datetime.now(timezone.utc).replace(tzinfo=None)
 
     response = await knowledge_base.query(
         question=message,
@@ -149,7 +149,7 @@ async def send_message():
         max_citations=get_settings().max_citations,
     )
 
-    processing_time_ms = int((datetime.utcnow() - start_time).total_seconds() * 1000)
+    processing_time_ms = int((datetime.now(timezone.utc).replace(tzinfo=None) - start_time).total_seconds() * 1000)
 
     # Build citations for response
     citations = []
@@ -174,11 +174,11 @@ async def send_message():
         "id": assistant_message_id,
         "role": "assistant",
         "content": response.answer,
-        "timestamp": datetime.utcnow().isoformat() + "Z",
+        "timestamp": datetime.now(timezone.utc).replace(tzinfo=None).isoformat() + "Z",
         "confidence": computed_confidence,
         "citations": citations,
     })
-    conversation["updated_at"] = datetime.utcnow().isoformat() + "Z"
+    conversation["updated_at"] = datetime.now(timezone.utc).replace(tzinfo=None).isoformat() + "Z"
 
     # Build suggested actions
     suggested_actions = []
@@ -240,7 +240,7 @@ def end_conversation(session_id: str):
 
     conversation = _conversations[session_id]
     conversation["status"] = "completed"
-    conversation["updated_at"] = datetime.utcnow().isoformat() + "Z"
+    conversation["updated_at"] = datetime.now(timezone.utc).replace(tzinfo=None).isoformat() + "Z"
 
     return "", 204
 
@@ -270,7 +270,7 @@ def escalate_conversation(session_id: str):
     conversation["status"] = "escalated"
     conversation["escalated"] = True
     conversation["escalation_reason"] = reason
-    conversation["updated_at"] = datetime.utcnow().isoformat() + "Z"
+    conversation["updated_at"] = datetime.now(timezone.utc).replace(tzinfo=None).isoformat() + "Z"
 
     return jsonify({
         "escalation_id": str(uuid4()),

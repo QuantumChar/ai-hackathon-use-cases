@@ -2,7 +2,7 @@
 
 import asyncio
 import logging
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Optional
 from uuid import UUID
 
@@ -54,7 +54,7 @@ def health_check():
     return jsonify({
         "status": "healthy",
         "version": "1.0.0",
-        "timestamp": datetime.utcnow().isoformat(),
+        "timestamp": datetime.now(timezone.utc).replace(tzinfo=None).isoformat(),
         "dependencies": {
             "storage": {"status": "up" if settings.use_mock_services else "unknown"},
             "cosmos": {"status": "up" if settings.use_mock_services else "unknown"},

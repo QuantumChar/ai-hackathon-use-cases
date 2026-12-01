@@ -35,9 +35,8 @@ project is needed for the core exercise.
 - Check the linked official source for current information. Actual use needs
   agency-specific privacy, security, accessibility, legal, and operational
   review.
-- The .NET sample targets **.NET 9, which is out of support**. Use it only
-  with an approved isolated training exception; otherwise choose a Python
-  path. It is not the .NET upgrade starter in the main workshop.
+- The .NET sample targets **.NET 10 LTS**. It is not the separate .NET
+  upgrade starter in the main workshop.
 - Live Azure integrations and a timed junior-developer rehearsal have not
   been validated for this adaptation.
 

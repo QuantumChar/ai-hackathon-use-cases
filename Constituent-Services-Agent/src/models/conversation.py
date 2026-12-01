@@ -5,7 +5,7 @@ Represents chat sessions and individual messages between constituents
 and the AI agent.
 """
 
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Optional
 from uuid import UUID, uuid4
 
@@ -27,7 +27,7 @@ class Message(BaseModel):
         description="Original text before translation"
     )
     timestamp: datetime = Field(
-        default_factory=datetime.utcnow,
+        default_factory=lambda: datetime.now(timezone.utc).replace(tzinfo=None),
         description="Message timestamp (UTC)"
     )
     confidence: Optional[float] = Field(
@@ -78,11 +78,11 @@ class Conversation(BaseModel):
         description="Detected/selected language code (ISO 639-1)"
     )
     created_at: datetime = Field(
-        default_factory=datetime.utcnow,
+        default_factory=lambda: datetime.now(timezone.utc).replace(tzinfo=None),
         description="Session start time (UTC)"
     )
     updated_at: datetime = Field(
-        default_factory=datetime.utcnow,
+        default_factory=lambda: datetime.now(timezone.utc).replace(tzinfo=None),
         description="Last activity time (UTC)"
     )
     status: ConversationStatus = Field(
@@ -144,7 +144,7 @@ class Conversation(BaseModel):
             processing_time_ms=processing_time_ms,
         )
         self.messages.append(message)
-        self.updated_at = datetime.utcnow()
+        self.updated_at = datetime.now(timezone.utc).replace(tzinfo=None)
         return message
 
     def mark_escalated(self, reason: str) -> None:
@@ -152,17 +152,17 @@ class Conversation(BaseModel):
         self.status = ConversationStatus.ESCALATED
         self.escalated = True
         self.escalation_reason = reason
-        self.updated_at = datetime.utcnow()
+        self.updated_at = datetime.now(timezone.utc).replace(tzinfo=None)
 
     def mark_completed(self) -> None:
         """Mark conversation as completed."""
         self.status = ConversationStatus.COMPLETED
-        self.updated_at = datetime.utcnow()
+        self.updated_at = datetime.now(timezone.utc).replace(tzinfo=None)
 
     def mark_expired(self) -> None:
         """Mark conversation as expired due to inactivity."""
         self.status = ConversationStatus.EXPIRED
-        self.updated_at = datetime.utcnow()
+        self.updated_at = datetime.now(timezone.utc).replace(tzinfo=None)
 
     model_config = {
         "json_schema_extra": {

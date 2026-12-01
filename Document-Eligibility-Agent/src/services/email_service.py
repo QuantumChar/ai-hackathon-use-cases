@@ -3,7 +3,7 @@
 import logging
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Optional
 
 from src.config import get_settings
@@ -72,7 +72,7 @@ class MockEmailService(EmailService):
             message_id="mock-msg-001",
             sender="john.doe@example.com",
             subject="Document Submission - CASE-12345 - W-2",
-            received_at=datetime.utcnow(),
+            received_at=datetime.now(timezone.utc).replace(tzinfo=None),
             body="Please find attached my W-2 form for case CASE-12345.",
             attachments=[
                 EmailAttachment(
@@ -90,7 +90,7 @@ class MockEmailService(EmailService):
             message_id="mock-msg-002",
             sender="jane.smith@example.com",
             subject="Income Verification - CASE-67890",
-            received_at=datetime.utcnow(),
+            received_at=datetime.now(timezone.utc).replace(tzinfo=None),
             body="Attached is my recent pay stub for case CASE-67890.",
             attachments=[
                 EmailAttachment(
@@ -108,7 +108,7 @@ class MockEmailService(EmailService):
             message_id="mock-msg-003",
             sender="bob.wilson@example.com",
             subject="Residency Proof - CASE-11111",
-            received_at=datetime.utcnow(),
+            received_at=datetime.now(timezone.utc).replace(tzinfo=None),
             body="Here is my utility bill for address verification. Case: CASE-11111",
             attachments=[
                 EmailAttachment(
@@ -224,7 +224,7 @@ class GraphEmailService(EmailService):
                         message_id=msg.id,
                         sender=msg.sender.email_address.address if msg.sender else "unknown",
                         subject=msg.subject or "",
-                        received_at=msg.received_date_time or datetime.utcnow(),
+                        received_at=msg.received_date_time or datetime.now(timezone.utc).replace(tzinfo=None),
                         body=msg.body.content if msg.body else "",
                         attachments=attachments,
                         case_id=case_id,

@@ -1,6 +1,6 @@
 """Settings configuration using Pydantic."""
 
-from pydantic_settings import BaseSettings
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
@@ -21,12 +21,7 @@ class Settings(BaseSettings):
     log_level: str = "INFO"
     max_file_size_mb: int = 10
 
-    class Config:
-        """Pydantic settings configuration."""
-
-        env_file = ".env"
-        env_file_encoding = "utf-8"
-        extra = "ignore"
+    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
     @property
     def max_file_size_bytes(self) -> int:

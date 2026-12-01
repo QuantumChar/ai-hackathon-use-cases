@@ -1,7 +1,7 @@
 """Pydantic models for emergency response planning."""
 
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Optional
 from uuid import uuid4
 
@@ -22,7 +22,7 @@ class EmergencyScenario(BaseModel):
     estimated_population_affected: int = Field(ge=0)
     duration_hours: int = Field(gt=0)
     description: Optional[str] = None
-    created_at: datetime = Field(default_factory=datetime.utcnow)
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc).replace(tzinfo=None))
 
     @field_validator("severity_level", mode="before")
     @classmethod
@@ -92,7 +92,7 @@ class EmergencyResponsePlan(BaseModel):
 
     # Metadata
     estimated_cost: Optional[float] = None
-    generated_at: datetime = Field(default_factory=datetime.utcnow)
+    generated_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc).replace(tzinfo=None))
     processing_time_ms: Optional[int] = None
 
     # Weather and environmental factors
@@ -112,7 +112,7 @@ class WeatherCondition:
     conditions: str
     visibility_miles: float
     pressure_hpa: float
-    timestamp: datetime = field(default_factory=datetime.utcnow)
+    timestamp: datetime = field(default_factory=lambda: datetime.now(timezone.utc).replace(tzinfo=None))
 
 
 @dataclass
@@ -178,7 +178,7 @@ class AgentResponse:
     result: dict
     confidence: float
     processing_time_ms: int
-    timestamp: datetime = field(default_factory=datetime.utcnow)
+    timestamp: datetime = field(default_factory=lambda: datetime.now(timezone.utc).replace(tzinfo=None))
 
 
 @dataclass
@@ -192,7 +192,7 @@ class MultiAgentTask:
     priority: int
     status: str = "pending"
     results: list[AgentResponse] = field(default_factory=list)
-    created_at: datetime = field(default_factory=datetime.utcnow)
+    created_at: datetime = field(default_factory=lambda: datetime.now(timezone.utc).replace(tzinfo=None))
 
 
 __all__ = [

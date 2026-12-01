@@ -5,7 +5,7 @@ Represents indexed documents from agency knowledge bases and
 citations linking agent responses to source documents.
 """
 
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Optional
 from uuid import UUID, uuid4
 
@@ -34,7 +34,7 @@ class KnowledgeSource(BaseModel):
     url: str = Field(description="Source URL for citation")
     document_type: DocumentType = Field(description="Type of document")
     last_updated: datetime = Field(
-        default_factory=datetime.utcnow,
+        default_factory=lambda: datetime.now(timezone.utc).replace(tzinfo=None),
         description="Last content update"
     )
     indexing_status: IndexingStatus = Field(

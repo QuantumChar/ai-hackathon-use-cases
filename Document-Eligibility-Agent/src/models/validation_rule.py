@@ -1,10 +1,10 @@
 """ValidationRule model for configurable document validation rules."""
 
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Any, Optional
 from uuid import UUID, uuid4
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 from . import DocumentType, RuleType, Severity
 
@@ -43,17 +43,11 @@ class ValidationRule(BaseModel):
     # Audit
     created_by: str = Field(..., description="Who created the rule")
     created_at: datetime = Field(
-        default_factory=datetime.utcnow, description="When created"
+        default_factory=lambda: datetime.now(timezone.utc).replace(tzinfo=None), description="When created"
     )
     updated_at: Optional[datetime] = Field(default=None, description="Last update")
 
-    class Config:
-        """Pydantic configuration."""
-        from_attributes = True
-        json_encoders = {
-            datetime: lambda v: v.isoformat(),
-            UUID: lambda v: str(v),
-        }
+    model_config = ConfigDict(from_attributes=True)
 
     def to_dict(self) -> dict:
         """Convert to dictionary for API responses."""
@@ -64,7 +58,7 @@ class ValidationRule(BaseModel):
         for key, value in kwargs.items():
             if hasattr(self, key):
                 setattr(self, key, value)
-        self.updated_at = datetime.utcnow()
+        self.updated_at = datetime.now(timezone.utc).replace(tzinfo=None)
 
 
 # Pre-defined validation rules from data-model.md

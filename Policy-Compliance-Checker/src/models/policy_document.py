@@ -1,6 +1,6 @@
 """Policy document models."""
 
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Optional
 from uuid import uuid4
 
@@ -31,7 +31,7 @@ class PolicyDocument(BaseModel):
     word_count: int = 0
     page_count: int = 1
     file_size_bytes: int = 0
-    uploaded_at: datetime = Field(default_factory=datetime.utcnow)
+    uploaded_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc).replace(tzinfo=None))
     analysis_status: AnalysisStatus = AnalysisStatus.PENDING
     metadata: dict = Field(default_factory=dict)
 

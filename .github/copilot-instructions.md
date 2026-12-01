@@ -12,5 +12,5 @@
   tests. Do not install packages or create Azure resources without approval.
 - The nested `ai-hackathon-use-cases/` and `specs/` contain historical
   upstream New York material, not the current Washington instructions.
-- The .NET sample targets unsupported .NET 9 and needs an approved isolated
-  training exception; do not silently retarget it.
+- The .NET sample targets .NET 10 LTS; it is separate from the workshop's
+  intentionally older .NET upgrade starter.

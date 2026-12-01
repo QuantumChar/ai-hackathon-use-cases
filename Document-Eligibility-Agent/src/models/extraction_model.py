@@ -4,7 +4,7 @@ from datetime import datetime
 from typing import Optional
 from uuid import UUID, uuid4
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 from . import DocumentType
 
@@ -46,13 +46,7 @@ class ExtractionModel(BaseModel):
     # Status
     active: bool = Field(default=True, description="Whether currently used")
 
-    class Config:
-        """Pydantic configuration."""
-        from_attributes = True
-        json_encoders = {
-            datetime: lambda v: v.isoformat() if v else None,
-            UUID: lambda v: str(v),
-        }
+    model_config = ConfigDict(from_attributes=True)
 
     def to_dict(self) -> dict:
         """Convert to dictionary for API responses."""

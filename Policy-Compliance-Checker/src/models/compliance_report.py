@@ -1,6 +1,6 @@
 """Compliance report models."""
 
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Optional
 from uuid import uuid4
 
@@ -32,7 +32,7 @@ class ComplianceReport(BaseModel):
     violations: list[ComplianceViolation] = Field(default_factory=list)
     recommendations: list[str] = Field(default_factory=list)
     ai_insights: Optional[str] = None
-    generated_at: datetime = Field(default_factory=datetime.utcnow)
+    generated_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc).replace(tzinfo=None))
     processing_time_ms: int = 0
 
 

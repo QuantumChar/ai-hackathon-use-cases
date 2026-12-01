@@ -1,10 +1,10 @@
 """Extraction model representing extracted data fields from a document."""
 
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Optional
 from uuid import UUID, uuid4
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from . import PIIType, ValidationStatus
 
@@ -82,13 +82,7 @@ class Extraction(BaseModel):
             raise ValueError("Confidence must be between 0.0 and 1.0")
         return v
 
-    class Config:
-        """Pydantic configuration."""
-        from_attributes = True
-        json_encoders = {
-            datetime: lambda v: v.isoformat(),
-            UUID: lambda v: str(v),
-        }
+    model_config = ConfigDict(from_attributes=True)
 
     def to_dict(self) -> dict:
         """Convert to dictionary for API responses."""
@@ -132,7 +126,7 @@ class Extraction(BaseModel):
         self.field_value = new_value
         self.manually_corrected = True
         self.corrected_by = corrector_id
-        self.corrected_at = datetime.utcnow()
+        self.corrected_at = datetime.now(timezone.utc).replace(tzinfo=None)
         # Update confidence to 1.0 for manually corrected values
         self.confidence = 1.0
 

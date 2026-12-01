@@ -2,7 +2,7 @@
 
 import logging
 import re
-from datetime import datetime, timedelta
+from datetime import datetime, timezone, timedelta
 from typing import Optional
 
 from src.config import get_settings
@@ -183,9 +183,9 @@ class ValidationAgent:
         max_age_years = rule.parameters.get("max_age_years")
 
         if max_age_years:
-            cutoff_date = datetime.utcnow() - timedelta(days=max_age_years * 365)
+            cutoff_date = datetime.now(timezone.utc).replace(tzinfo=None) - timedelta(days=max_age_years * 365)
         else:
-            cutoff_date = datetime.utcnow() - timedelta(days=max_age_days)
+            cutoff_date = datetime.now(timezone.utc).replace(tzinfo=None) - timedelta(days=max_age_days)
 
         if parsed_date < cutoff_date:
             return ValidationResult(
@@ -408,7 +408,7 @@ class ValidationAgent:
 
         # Special handling for expiration dates (must be in future)
         if date_extraction.field_name == "expiration_date":
-            if parsed_date < datetime.utcnow():
+            if parsed_date < datetime.now(timezone.utc).replace(tzinfo=None):
                 results.append(ValidationResult(
                     rule_name="Document Expiration",
                     status=ValidationStatus.FAILED,
@@ -424,7 +424,7 @@ class ValidationAgent:
                 ))
         else:
             # Check age for other date types
-            cutoff = datetime.utcnow() - timedelta(days=max_age)
+            cutoff = datetime.now(timezone.utc).replace(tzinfo=None) - timedelta(days=max_age)
             if parsed_date < cutoff:
                 results.append(ValidationResult(
                     rule_name="Document Age",

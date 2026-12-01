@@ -1,11 +1,30 @@
-# Dependencies for the offline Washington training demos and their focused tests.
+# Locked dependencies for offline training, validated on Windows with Python 3.14.
 # Cloud integrations have additional requirements and are not part of this setup.
-pydantic>=2.10,<3
-pydantic-settings>=2.7,<3
-python-dotenv>=1,<2
-flask>=3.1,<4
-flask-cors>=4,<7
-requests>=2.31,<3
-aiosqlite>=0.21,<1
-pytest>=8.4,<9
-pytest-asyncio>=0.25,<1
+aiosqlite==0.22.1
+annotated-types==0.8.0
+blinker==1.9.0
+certifi==2026.11.20
+charset-normalizer==3.5.3
+click==8.5.1
+colorama==0.4.6; sys_platform == "win32"
+Flask==3.1.3
+flask-cors==6.0.5
+idna==3.20
+iniconfig==2.3.1
+itsdangerous==2.2.0
+Jinja2==3.1.6
+MarkupSafe==3.0.4
+packaging==26.4
+pluggy==1.7.0
+pydantic==2.14.4
+pydantic-settings==2.16.3
+pydantic_core==2.50.5
+Pygments==2.21.0
+pytest==8.4.2
+pytest-asyncio==1.5.0
+python-dotenv==1.2.4
+requests==2.34.2
+typing-inspection==0.4.5
+typing_extensions==4.16.0
+urllib3==2.8.0
+Werkzeug==3.1.9

@@ -13,9 +13,10 @@ scratch. The core lab creates no Azure or Foundry resources.
 
 **You need:** an approved GitHub account and Copilot access, Git, VS Code with
 Copilot Chat, and network access to clone the repository. Python paths also
-need Python 3.11 or later and access to an approved Python package feed. The
-[.NET path](DotNet-Virtual-Citizen-Assistant/README.md) has a separate
-unsupported-runtime warning. Public forks are public: use only fictional or
+need Python 3.14 and access to an approved Python package feed; the locked
+training environment has been tested on Windows. The
+[.NET path](DotNet-Virtual-Citizen-Assistant/README.md) requires the .NET 10 SDK.
+Public forks are public: use only fictional or
 public information and never put secrets in prompts, files, or commits.
 
 ## 1. Create your own working copy
@@ -120,5 +121,5 @@ verified checkpoint instead.
 **Presenter notes:** Rehearse a blank-machine fork, package installation,
 demo, and PR flow before the event; verify account/fork policies and Copilot
 access. Explain that no Azure resources or live model are used in these core
-paths. For the .NET path, apply the runtime exception or redirect to Python.
+paths. For the .NET path, verify the .NET 10 SDK and NuGet feed.
 Time estimates and support needs have not been tested with a junior developer.

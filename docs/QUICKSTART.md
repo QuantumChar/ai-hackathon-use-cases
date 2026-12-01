@@ -8,5 +8,5 @@
 4. Review the diff and open a PR in your own fork.
 
 The Python core uses local mocks, not Azure services. The .NET path targets
-unsupported .NET 9 and requires an approved isolated training exception.
+.NET 10 LTS and requires the .NET 10 SDK.
 Never use real resident information or secrets in this public exercise.

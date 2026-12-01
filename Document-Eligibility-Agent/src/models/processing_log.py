@@ -1,10 +1,10 @@
 """ProcessingLog model for an illustrative audit trail."""
 
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Any, Optional
 from uuid import UUID, uuid4
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 from . import LogAction
 
@@ -38,7 +38,7 @@ class ProcessingLog(BaseModel):
 
     # Timing
     timestamp: datetime = Field(
-        default_factory=datetime.utcnow, description="When action occurred"
+        default_factory=lambda: datetime.now(timezone.utc).replace(tzinfo=None), description="When action occurred"
     )
     duration_ms: Optional[int] = Field(
         default=None, description="Processing duration in milliseconds"
@@ -49,14 +49,7 @@ class ProcessingLog(BaseModel):
     user_agent: Optional[str] = Field(default=None, description="Client user agent")
     session_id: Optional[str] = Field(default=None, description="User session ID")
 
-    class Config:
-        """Pydantic configuration."""
-        from_attributes = True
-        frozen = True  # Immutable after creation
-        json_encoders = {
-            datetime: lambda v: v.isoformat(),
-            UUID: lambda v: str(v),
-        }
+    model_config = ConfigDict(from_attributes=True, frozen=True)
 
     def to_dict(self) -> dict:
         """Convert to dictionary for API responses."""

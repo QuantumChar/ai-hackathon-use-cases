@@ -6,7 +6,7 @@ Provides error handling, logging, and request processing middleware.
 
 import logging
 import time
-from datetime import datetime
+from datetime import datetime, timezone
 from functools import wraps
 from typing import Any, Callable
 from uuid import uuid4
@@ -72,7 +72,7 @@ def error_response(error: str, message: str, request_id: str, status_code: int =
             "error": error,
             "message": message,
             "request_id": request_id,
-            "timestamp": datetime.utcnow().isoformat() + "Z",
+            "timestamp": datetime.now(timezone.utc).replace(tzinfo=None).isoformat() + "Z",
         },
         status_code,
     )

@@ -5,7 +5,7 @@ These models support an illustrative audit trail and
 constituent feedback collection.
 """
 
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Optional
 from uuid import UUID, uuid4
 
@@ -35,7 +35,7 @@ class InteractionLog(BaseModel):
         description="Computed confidence score"
     )
     created_at: datetime = Field(
-        default_factory=datetime.utcnow,
+        default_factory=lambda: datetime.now(timezone.utc).replace(tzinfo=None),
         description="Log creation time (UTC)"
     )
 
@@ -79,7 +79,7 @@ class UserFeedback(BaseModel):
         description="Optional text feedback"
     )
     created_at: datetime = Field(
-        default_factory=datetime.utcnow,
+        default_factory=lambda: datetime.now(timezone.utc).replace(tzinfo=None),
         description="Feedback time (UTC)"
     )
 

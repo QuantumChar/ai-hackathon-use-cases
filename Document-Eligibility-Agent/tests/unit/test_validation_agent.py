@@ -1,7 +1,7 @@
 """Unit tests for ValidationAgent."""
 
 import pytest
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from uuid import uuid4
 
 from src.agent.validation_agent import ValidationAgent, ValidationResult
@@ -59,7 +59,7 @@ class TestValidationAgent:
             Extraction(
                 document_id=doc_id,
                 field_name="pay_date",
-                field_value=datetime.utcnow().strftime("%m/%d/%Y"),
+                field_value=datetime.now(timezone.utc).strftime("%m/%d/%Y"),
                 confidence=0.88,
             ),
         ]
@@ -108,7 +108,7 @@ class TestValidationAgent:
     async def test_validate_document_old_date_fails(self, agent):
         """Test that old documents fail age validation."""
         doc_id = uuid4()
-        old_date = (datetime.utcnow() - timedelta(days=100)).strftime("%m/%d/%Y")
+        old_date = (datetime.now(timezone.utc) - timedelta(days=100)).strftime("%m/%d/%Y")
         extractions = [
             Extraction(
                 document_id=doc_id,

@@ -7,7 +7,7 @@ citation-backed responses and confidence scoring.
 
 import logging
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Optional
 from uuid import UUID, uuid4
 
@@ -107,7 +107,7 @@ If you cannot adequately help with a query:
         Returns:
             AgentResult with response, citations, and metadata
         """
-        start_time = datetime.utcnow()
+        start_time = datetime.now(timezone.utc).replace(tzinfo=None)
 
         # Build conversation history for context
         history = []
@@ -145,7 +145,7 @@ If you cannot adequately help with a query:
         computed_confidence = 0.6 * kb_response.confidence + 0.4 * citation_factor
 
         # Calculate processing time
-        processing_time_ms = int((datetime.utcnow() - start_time).total_seconds() * 1000)
+        processing_time_ms = int((datetime.now(timezone.utc).replace(tzinfo=None) - start_time).total_seconds() * 1000)
 
         # Determine if escalation should be offered
         should_escalate = computed_confidence < self.confidence_threshold

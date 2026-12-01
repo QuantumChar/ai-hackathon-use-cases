@@ -4,17 +4,14 @@
 missing source information. It uses mock search and chat, not a deployed
 agent or live model.
 
-**Runtime warning:** This inherited sample targets **.NET 9**, which reached
-end of support on November 10, 2026. Run it only if your organization
-approves an isolated training exception and the required SDK/runtime and
-NuGet feed are available. Otherwise choose the [Python virtual assistant](../Virtual-Citizen-Assistant/README.md).
-The [main workshop's separate .NET upgrade path](https://github.com/QuantumChar/WA-State-Mod-Days-Track3)
+This sample targets **.NET 10 LTS** and requires the .NET 10 SDK and an
+approved NuGet feed. The [main workshop's separate .NET upgrade path](https://github.com/QuantumChar/WA-State-Mod-Days-Track3)
 starts from a different sample.
 
 ## Run
 
 Complete the working-copy steps in [the shared guide](../WA-STATE-LAB.md#1-create-your-own-working-copy).
-With an approved exception, open a terminal at the repository root:
+Open a terminal at the repository root:
 
 ```powershell
 cd .\DotNet-Virtual-Citizen-Assistant

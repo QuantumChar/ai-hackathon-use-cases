@@ -3,7 +3,7 @@
 import hashlib
 import logging
 from abc import ABC, abstractmethod
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
 from uuid import UUID
@@ -77,7 +77,7 @@ class MockStorageService(StorageService):
             "filename": filename,
             "content_type": content_type,
             "size": len(file_content),
-            "uploaded_at": datetime.utcnow().isoformat(),
+            "uploaded_at": datetime.now(timezone.utc).replace(tzinfo=None).isoformat(),
             "content_hash": self.compute_hash(file_content),
         }
         logger.info(f"Mock uploaded document: {blob_path}")
